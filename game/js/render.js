@@ -1937,6 +1937,10 @@ function drawFlare(g) {
 function drawOverlay() {
   const g = octx; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ov.width, ov.height);
   drawFlare(g);
+  if (finalT && phase === "show" && !demo) {   // final stretch: a red pulse creeps in from the screen edges
+    const W = ov.width, H = ov.height, pu = .5 + .5 * Math.sin(performance.now() / 180), gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.hypot(W, H) * .5);
+    gr.addColorStop(0, "rgba(255,40,30,0)"); gr.addColorStop(1, `rgba(255,40,30,${(.32 + .2 * pu).toFixed(3)})`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  }
   const ppm = ov.height / ((LAND ? WW : WH) / cam.z);
   g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
   const placed = [[ov.width / 2, ov.height * .1, ov.width * .38, ov.height * .2]], fsz = Math.round(Math.max(12, .95 * ppm));   // the counter at the top stays clear
