@@ -124,3 +124,76 @@ addVenueEvents("taco", {
     caption("The tortilla machine went haywire! Giant tortillas are rolling through", true, 2000);
   },
 }, { tortillas: "The tortilla machine jammed on 'family size' and five wheels of tortilla rolled through the crowd." }, 3);
+
+// ---------- second batch: one more signature event for every venue that only had five ----------
+const pushOut = (x, y, r, f, toss2) => { for (const a of nearAg(x, y, r)) { const dx = a.x - x, dy = a.y - y, d = Math.hypot(dx, dy) || 1; a.vx += dx / d * f; a.vy += dy / d * f; if (toss2 && d < toss2 && !(a.springy && yeet(a, dx, dy))) toss(a, 1.8 + Math.random() * 1.4, .9); } };
+addVenueEvents("viernes", {
+  calcetinazo() {
+    const [x, y] = crowdPoint(); pop(x, y - 1.5, "FREE SOCKS!"); burstAt(x, y, 90); tempAttract(x, y, 2.6, 5, .5); pushOut(x, y, 2.2, 1.5, 1.2); sfx("boom");
+    caption("The sock cannon fired into the crowd. Everyone wants a pair", true, 1900);
+  },
+}, { calcetinazo: "The store's sock cannon fired 400 pairs into the crowd; none of them matched." });
+addVenueEvents("boda", {
+  primos() {
+    const [x, y] = crowdPoint();
+    for (let n = 0; n < 8; n++) { const an = n / 8 * 6.283; addMover({ kind: "tio", x: x + Math.cos(an) * 2, y: y + Math.sin(an) * 2, pts: [[x + Math.cos(an + 2) * 2, y + Math.sin(an + 2) * 2], [x, y], [openGateX(), SH + 3]], speed: 1.4, r: .45, push: 26, scare: 1.4, say: n ? "" : ["THAT'S MY SEAT!", "YOU WEREN'T INVITED!", "SAY THAT AGAIN!"][(Math.random() * 3) | 0], sayEvery: 2 }); }
+    caption("The cousins from both families started a brawl over the good table", true, 2000);
+  },
+}, { primos: "The cousins from both sides of the family brawled over the table closest to the cake." });
+addVenueEvents("trono", {
+  burbujas() {
+    const [x, y] = crowdPoint(); slipT = Math.max(slipT, 3); pop(x, y - 1, "BUBBLES!");
+    for (let k = 0; k < 10; k++) later(k * .25, () => { for (let n = 0; n < 6; n++) puff(x + rnd(-5, 5), y + rnd(-4, 4), .3 + Math.random() * 1.5, n % 2 ? "#e8f6ff" : "#ffd6f0", .3 + Math.random() * .4, 2.6, .35); });
+    caption("Somebody dropped the whole bottle of bubble bath. The floor is a soap rink", true, 2000);
+  },
+}, { burbujas: "A whole bottle of bubble bath hit the floor, and the crowd discovered it could not stop." });
+addVenueEvents("mitin", {
+  selfies() {
+    addMover({ kind: "mayor", x: openGateX(), y: 60, pts: [crowdPoint(), crowdPoint(), crowdPoint(), [openGateX(), SH + 3]], speed: 1, r: .45, push: 14, calm: 1, say: "SELFIE WITH THE CANDIDATE!", sayEvery: 3, tick: followTick(10, 2.6, .35) });
+    caption("The candidate is walking through the crowd taking selfies. Everyone follows", true, 2000);
+  },
+}, { selfies: "The candidate waded into the crowd for selfies and a third of the rally followed him like ducklings." });
+addVenueEvents("aeropuerto", {
+  paparazzi(side) {
+    const [x, y] = crowdPoint();
+    for (let n = 0; n < 7; n++) addMover({ kind: "photographer", x: side ? -2 - n : WW + 2 + n, y: y + rnd(-4, 4), pts: [[x + rnd(-2, 2), y + rnd(-2, 2)], crowdPoint(), [side ? WW + 4 : -4, y]], speed: 3, r: .45, push: 20, scare: 1.2, say: n ? "" : "OVER HERE! OVER HERE!", sayEvery: 2,
+      tick(m) { if (Math.random() < .03) flash = Math.max(flash, .35); } });
+    caption("A swarm of paparazzi is running for the arrivals gate", true, 1900);
+  },
+}, { paparazzi: "A swarm of paparazzi ran through arrivals, blinding everyone and photographing a confused pilot." });
+addVenueEvents("nuclear", {
+  geiger() {
+    const [x, y] = crowdPoint(); pop(x, y - 1.2, "CLICK-CLICK-CLICK!");
+    for (const a of nearAg(x, y, 4.5)) a.rad = t + 10; pushOut(x, y, 5, 2.4, 0);
+    for (let k = 0; k < 16; k++) puff(x + rnd(-3, 3), y + rnd(-3, 3), .3, "#7dff6a", .5, 2, .4);
+    caption("A Geiger counter went crazy. A few people are glowing now (they say they feel great)", true, 2200);
+  },
+}, { geiger: "A hot spot made the Geiger counters sing; a dozen visitors went home glowing and very proud of it." });
+addVenueEvents("guerra", {
+  humo() {
+    const [x, y] = crowdPoint(); pop(x, y - 1.2, "SMOKE!"); slipT = Math.max(slipT, 1.5);
+    for (let k = 0; k < 8; k++) later(k * .3, () => { for (let n = 0; n < 7; n++) puff(x + rnd(-4, 4), y + rnd(-4, 4), .4 + Math.random() * .8, n % 2 ? "#9aa0a8" : "#c9ced6", .7 + Math.random() * .5, 3, .25); pushOut(x, y, 4, .6, 0); });
+    caption("Smoke grenades! Nobody can see where they're going", true, 1900);
+  },
+}, { humo: "The reenactors threw real smoke grenades and two regiments surrendered to each other by mistake." });
+addVenueEvents("metro", {
+  tour(side) {
+    const y = rnd(26, 50), pts = [crowdPoint(), crowdPoint(), [side ? WW + 4 : -4, y]];
+    for (let n = 0; n < 10; n++) addMover({ kind: n ? "abuela" : "tio", x: (side ? -2 : WW + 2) + (side ? -1 : 1) * n * .8, y: y + rnd(-1.5, 1.5), pts: pts.slice(), speed: .9, r: .42, push: 14, scare: .6, say: n ? "" : "TOUR GROUP, STAY TOGETHER!", sayEvery: 2.5 });
+    caption("A tour group is crossing the platform in a very slow, very wide line", true, 1900);
+  },
+}, { tour: "A tour group of forty grandmothers crossed the platform at rush hour, single file, holding hands." });
+addVenueEvents("mercado", {
+  pinata() {
+    const [x, y] = crowdPoint(); pop(x, y - 1.5, "PIÑATA!"); burstAt(x, y, 120); tempAttract(x, y, 2.8, 6, .55); pushOut(x, y, 2.4, 1.2, 1.4); shake = Math.min(1.2, shake + .4);
+    for (let k = 0; k < 24; k++) sparks.push({ x, y, h: 3, vx: rnd(-4, 4), vy: rnd(-4, 4), vh: rnd(2, 5), col: ["#ff3b2f", "#ffd23a", "#4fb8ff", "#7ac943", "#ff6fb1"][k % 5], life: 1.2 });
+    caption("A giant piñata burst over the aisle! Candy everywhere", true, 1900);
+  },
+}, { pinata: "A giant piñata burst over the fruit aisle and the whole market dived for the candy." });
+addVenueEvents("terminal", {
+  claxon() {
+    const x = rnd(8, 32), y = 12; pop(x, y, "HOOOONK!"); sfx("horn"); shake = Math.min(1.2, shake + .5);
+    for (const a of ag) { const dx = a.x - x, dy = a.y - y, d = Math.hypot(dx, dy) || 1; if (d < 14) { a.vx += dx / d * 2.4 * (1 - d / 14); a.vy += dy / d * 2.4 * (1 - d / 14); } }
+    caption("A driver leaned on the horn. Half the terminal jumped back", true, 1800);
+  },
+}, { claxon: "A bus driver held the horn for nine seconds and the whole platform jumped back a metre." });
