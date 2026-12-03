@@ -126,6 +126,7 @@ SCENES.cocina = {
     rect(KIT.stove.x0, KIT.stove.y0, KIT.stove.x1, KIT.stove.y1, "stove");
     circ(6, 50, 2, "kbin");                              // the trash can
     rect(34, 52, 39, 55.5, "motel");                     // "Roach Motel"
+    rect(29.6, 37.6, 31.4, 40.4, "kcarton");             // the milk carton lying on its side
     rect(0, 0, 9, 8, "kcounter"); rect(31, 0, WW, 8, "kcounter");
   },
   step() {
