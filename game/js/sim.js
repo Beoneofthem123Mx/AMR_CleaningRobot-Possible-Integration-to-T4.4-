@@ -1,8 +1,8 @@
 // difficulty: bigger crowds, tighter budgets, more frequent events, stricter stars and a lower crush threshold
 const DIFF_LEVELS = {
   classic:   { name: "Classic",   crowd: 1,    budget: 1,   ev: 1,   star: 1,   pcrit: 1,   desc: "The original balance: room to experiment." },
-  hard:      { name: "Hard",      crowd: 1.15, budget: .88, ev: .8,  star: .7,  pcrit: .95, desc: "15% more people, 12% less fence budget, events come faster and the stars are stricter." },
-  nightmare: { name: "Nightmare", crowd: 1.3,  budget: .78, ev: .62, star: .45, pcrit: .9,  desc: "30% more people, 22% less budget, near-constant chaos and almost no margin for a single pancake." },
+  hard:      { name: "Hard",      crowd: 1.15, budget: .88, ev: .8,  star: .7,  pcrit: .95, desc: "15% more people, 12% less fence budget, events come faster and the stars are stricter. Pays 20% more tickets." },
+  nightmare: { name: "Nightmare", crowd: 1.3,  budget: .78, ev: .62, star: .45, pcrit: .9,  desc: "30% more people, 22% less budget, near-constant chaos and almost no margin for a single pancake. Pays 50% more tickets." },
 };
 let DIFF = "hard"; try { const d = localStorage.getItem("mh.diff"); if (DIFF_LEVELS[d]) DIFF = d; } catch (e) { /* no storage */ }
 const diff = () => (typeof sandbox !== "undefined" && sandbox) ? DIFF_LEVELS.classic : DIFF_LEVELS[DIFF];
@@ -616,7 +616,7 @@ function finish() {
   const st = loadStats(); st.shows++; st.trampled += dead; st.abducted += abducted; st.saved += evacuated; if (stars === 3) st.perfect++; st.worst = Math.max(st.worst, dead); saveJSON("mh.stats", st);
   const fresh = awardMedals(stars, stuck, megaUsed);
   // tickets for the shop: something for showing up, more for everyone who got home, stars and new medals
-  LAST_EARN = Math.round((10 + Math.floor(evacuated / 60) + stars * 20 + fresh.length * 30) * (gearOn("glasses") ? 1.2 : 1) * (SHOW_LUCKY ? 1.5 : 1)); loadShop(); TIX += LAST_EARN; saveShop();
+  LAST_EARN = Math.round((10 + Math.floor(evacuated / 60) + stars * 20 + fresh.length * 30) * (gearOn("glasses") ? 1.2 : 1) * (SHOW_LUCKY ? 1.5 : 1) * (sandbox ? 1 : DIFF === "nightmare" ? 1.5 : DIFF === "hard" ? 1.2 : 1)); loadShop(); TIX += LAST_EARN;   // harder difficulties pay more tickets saveShop();
   setTimeout(() => stars === 3 ? hype(Math.random() < .5 ? "flawless_victory" : "winner") : dead >= 500 ? hype("loser") : null, 2600);
   setTimeout(() => announce(dead >= 500 ? "game_over" : stars === 3 ? (Math.random() < .5 ? "mission_completed" : "congratulations") : stars ? "objective_achieved" : "mission_failed"), 700);
   if (fresh.length) setTimeout(() => announce("new_highscore"), 2300);
@@ -644,6 +644,7 @@ function finish() {
   showCard(`<h2>${stars === 3 ? "Nobody got hurt" : stars ? "Venue evacuated" : "It was a tragedy"}</h2>
     <div class="stars">${[0, 1, 2].map(k => `<span class="${k < stars ? "" : "off"}">★</span>`).join("")}</div>
     <div class="stats">
+      <span>Difficulty</span><span>${diff().name}</span>
       <span>Crowd</span><span>${CROWD}</span>
       <span>Made it out OK</span><span>${evacuated}</span>
       <span>Pancaked</span><span style="color:var(--danger)">${dead}</span>
