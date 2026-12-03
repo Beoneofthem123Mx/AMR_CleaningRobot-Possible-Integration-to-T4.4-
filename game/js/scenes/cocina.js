@@ -6,6 +6,7 @@ const KIT = {
   glue: { x0: 4, y0: 37, x1: 11.5, y1: 42 },           // a glue trap somebody forgot
   drain: [20, 34, 2.4],                                 // the floor drain pulls whoever gets close
   traps: [[14.5, 51], [26.5, 24.5], [32, 46]],          // mouse traps: they snap when a crowd piles onto them
+  milk: [27.5, 40, 2.4],                               // spilled milk: a skating rink
   trapCd: [0, 0, 0], tick: 0,
 };
 const ROACH_COLS = ["#5a2e14", "#4a2410", "#6b3518", "#3e1e0c"];
@@ -135,6 +136,8 @@ SCENES.cocina = {
       if (a.air > 0) continue;
       for (const [x, y, r] of KIT.hot) { const dx = a.x - x, dy = a.y - y, d = Math.hypot(dx, dy); if (d < r && d > .01) { a.vx += dx / d * 9 * DT; a.vy += dy / d * 9 * DT; a.p += .05;
         if (d < r * .45 && Math.random() < .004) { if (toss(a, 1.6 + Math.random(), .9) && Math.random() < .3) pop(a.x, a.y - 1, "HOT HOT HOT!"); } } }
+      { const [mx, my, mr] = KIT.milk; if ((a.x - mx) ** 2 + (a.y - my) ** 2 < mr * mr) { a.vx *= 1 + 1.5 * DT; a.vy *= 1 + 1.5 * DT; a.vx += (Math.random() - .5) * 4 * DT; a.vy += (Math.random() - .5) * 4 * DT;
+        if (Math.random() < .0015 && toss(a, 1.1, .8) && Math.random() < .4) pop(a.x, a.y - 1, "WHOA-OA!"); } }
       if (a.x > G.x0 && a.x < G.x1 && a.y > G.y0 && a.y < G.y1) { a.vx *= 1 - 6 * DT; a.vy *= 1 - 6 * DT; if (Math.random() < .0006) pop(a.x, a.y - 1, "I'M STUCK!"); }
       { const dx = dx0 - a.x, dy = dy0 - a.y, d = Math.hypot(dx, dy); if (d < dr && d > .05) { a.vx += dx / d * 2.2 * DT; a.vy += dy / d * 2.2 * DT;
         if (d < .55 && toss(a, 2.6, 1.1)) { a.vx -= dx / d * 3; a.vy -= dy / d * 3; if (Math.random() < .25) pop(a.x, a.y - 1, "WHOOSH!"); } } }
@@ -161,6 +164,9 @@ SCENES.cocina = {
     // the glue trap
     const G = KIT.glue; g.fillStyle = "#f4e7b0"; g.fillRect(G.x0, G.y0, G.x1 - G.x0, G.y1 - G.y0); g.fillStyle = "rgba(220,190,60,.55)"; g.fillRect(G.x0 + .3, G.y0 + .3, G.x1 - G.x0 - .6, G.y1 - G.y0 - .6);
     g.font = "900 .7px Rubik, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#7a5a10"; g.fillText("STICKY! (VIP AREA)", (G.x0 + G.x1) / 2, (G.y0 + G.y1) / 2);
+    // spilled milk
+    { const [mx, my, mr] = KIT.milk; g.fillStyle = "rgba(250,250,245,.92)"; g.beginPath(); for (let i = 0; i <= 20; i++) { const an = i / 20 * 6.283, rr = mr * (.8 + .25 * Math.sin(i * 2.7)); g.lineTo(mx + Math.cos(an) * rr, my + Math.sin(an) * rr); } g.fill();
+      g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.ellipse(mx - .6, my - .5, .7, .35, -.4, 0, 7); g.fill(); g.font = "900 .5px Rubik, sans-serif"; g.textAlign = "center"; g.fillStyle = "#7a8aa0"; g.fillText("MILK (SLIPPERY)", mx, my + .3); }
     // the floor drain
     const [x, y, dr] = KIT.drain; const dg = g.createRadialGradient(x, y, .3, x, y, dr); dg.addColorStop(0, "rgba(40,60,80,.5)"); dg.addColorStop(1, "rgba(40,60,80,0)"); g.fillStyle = dg; g.beginPath(); g.arc(x, y, dr, 0, 7); g.fill();
     g.fillStyle = "#9aa0a8"; g.beginPath(); g.arc(x, y, .9, 0, 7); g.fill(); g.fillStyle = "#2b2f35"; for (let k = -2; k <= 2; k++) g.fillRect(x - .7, y + k * .3 - .06, 1.4, .12);
@@ -222,6 +228,8 @@ SCENES.cocina = {
     const rf = part(grp, "cyl", "#d8322b", 1.9, 5.2, 1.9, 36.5, 1.6, 53.75); rf.rotation.z = Math.PI / 2; rf.scale.set(1.8, 5.2, 1.2);
     // mouse traps in 3D
     for (const [x, y] of KIT.traps) { part(grp, "box", "#c8945a", 1.8, .15, .9, x, .08, y); part(grp, "box", "#c9ced6", 1.4, .05, .05, x, .2, y - .3); part(grp, "box", "#c9ced6", .05, .05, .6, x - .7, .2, y); part(grp, "box", "#ffd23a", .3, .1, .24, x + .5, .2, y); }
+    // the milk carton that caused it, on its side
+    { const cb = part(grp, "box", "#f4f4f0", 1.6, 1.6, 3.4, 30.5, .8, 39); cb.rotation.y = .5; const ct = part(grp, "box", "#4fb8ff", 1.62, .5, 3.42, 30.5, 1.4, 39); ct.rotation.y = .5; }
     // spilled things: a giant spoon, a sugar cube, a pea
     const sp = part(grp, "box", "#c9ced6", 7, .12, .5, 26, .1, 58); sp.rotation.y = .4; part(grp, "sph", "#c9ced6", 1, .25, .7, 29.3, .15, 56.6);
     part(grp, "box", "#ffffff", 1.2, 1.2, 1.2, 15, .6, 14.5); part(grp, "sph", "#7ac943", .6, .6, .6, 24, .6, 40);
