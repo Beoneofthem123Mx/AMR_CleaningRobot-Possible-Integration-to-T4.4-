@@ -87,8 +87,10 @@ function postLook() {
   POST.bloom += ((night ? 1.7 : .8) + (typeof black !== "undefined" ? black * .6 : 0) - POST.bloom) * .1;
   POST.dof += ((slow ? .95 : live ? .6 : .3) - POST.dof) * .08;
   const c = POST.mat.comp.uniforms;
-  const gr = VENUE_GRADE[sceneKey] || [1, 1, 1, 1]; c.tint.value.x += (gr[0] - c.tint.value.x) * .05; c.tint.value.y += (gr[1] - c.tint.value.y) * .05; c.tint.value.z += (gr[2] - c.tint.value.z) * .05;
-  c.bloom.value = POST.bloom; c.dof.value = POST.dof; c.vig.value = night ? .3 : .26; c.sat.value = (night ? 1.15 : 1.12) * (VENUE_GRADE[sceneKey] || [1, 1, 1, 1])[3]; c.warm.value = night ? 0 : .025;
+  const gr = VENUE_GRADE[sceneKey] || [1, 1, 1, 1], nm = typeof DIFF !== "undefined" && DIFF === "nightmare" && !(typeof sandbox !== "undefined" && sandbox) ? 1 : 0;   // Nightmare: a slightly blood-red, harsher look
+  const tr = gr[0] * (1 + .05 * nm), tg = gr[1] * (1 - .03 * nm), tb = gr[2] * (1 - .04 * nm);
+  c.tint.value.x += (tr - c.tint.value.x) * .05; c.tint.value.y += (tg - c.tint.value.y) * .05; c.tint.value.z += (tb - c.tint.value.z) * .05;
+  c.bloom.value = POST.bloom; c.dof.value = POST.dof; c.vig.value = (night ? .3 : .26) + .1 * nm; c.sat.value = (night ? 1.15 : 1.12) * (VENUE_GRADE[sceneKey] || [1, 1, 1, 1])[3]; c.warm.value = night ? 0 : .025;
   POST.mat.bright.uniforms.thr.value = night ? (typeof cine !== "undefined" && cine > .01 ? .75 : .56) : 2.0;   // the street camera is close to lit windows: less glow
 }
 function renderFrame() {
