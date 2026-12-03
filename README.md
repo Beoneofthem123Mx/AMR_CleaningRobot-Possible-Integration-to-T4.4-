@@ -185,7 +185,7 @@ and a bus horn blast at the terminal.
 - **Today's twist**: when the gates open, a roulette picks a surprise: free wifi in one corner, an
   influencer going live, a downpour, reggaeton night, moon gravity, rush hour, a slow-motion
   audience, a rain of flip-flops, hungry pigeons, blackouts, Children's Day, mandatory uniform
-  (everyone in the same T-shirt) or that one uncle at the party (plus many more, from a heatwave to a freak snowstorm).
+  (everyone in the same T-shirt) or that one uncle at the party (plus many more, from a heatwave and a freak snowstorm to an earthquake and killer bees).
 - **Megaphone**: during the show, each click calms the people in that area (three uses per show).
 - **Total Chaos mode** (in the menu): any event from any venue can happen anywhere, and two of
   today's twists are combined.

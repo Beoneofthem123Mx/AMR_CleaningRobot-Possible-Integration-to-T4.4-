@@ -197,3 +197,9 @@ addVenueEvents("terminal", {
     caption("A driver leaned on the horn. Half the terminal jumped back", true, 1800);
   },
 }, { claxon: "A bus driver held the horn for nine seconds and the whole platform jumped back a metre." });
+
+// the killer-bee swarm (Killer bees twist): a cloud of little striped bees orbiting their own centre
+SCENE_MODELS.bee_swarm = (g, u) => {
+  u.bees = Array.from({ length: 18 }, (_, i) => { const p = pivot(g, 0, 0, 0); part(p, "sph", "#ffd23a", .13, .1, .1, 0, 0, 0); part(p, "box", "#151617", .04, .11, .11, 0, 0, 0); part(p, "sph", mat("#dff4ff", { transparent: true, opacity: .6 }), .08, .02, .1, 0, .08, 0); p.userData.k = i; return p; });
+  u.anim = (tt) => u.bees.forEach((p) => { const k = p.userData.k, a = tt * (2 + k % 3) + k * 1.7; p.position.set(Math.cos(a) * (.6 + (k % 4) * .25), Math.sin(tt * 5 + k) * .5, Math.sin(a * 1.3) * (.6 + (k % 3) * .3)); });
+};

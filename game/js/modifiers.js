@@ -78,6 +78,14 @@ MODS.push(
   { id: "clones", icon: "👯", name: "Clone day", desc: "The cloning machine was left on overnight. More of everyone, everywhere.", w: 1, crowdMul: 1.1, events: ["laboratorio:clones", "laboratorio:clones"] },
   { id: "heat", icon: "🥵", name: "Heatwave", desc: "41 °C in the shade. Everyone is slow, sweaty and fainting at the slightest squeeze.", w: 1, speed: .85, pcritMul: .85 },
   { id: "snow", icon: "❄️", name: "Freak snowstorm", desc: "It's snowing. Here. Today. The floor turns white, the crowd carves paths through it and everybody walks like a penguin.", w: 1, speed: .88, pcritMul: .95, snow: true },
+  { id: "quake", icon: "🌋", name: "Earthquake", desc: "The ground shakes every few seconds. Everyone stumbles, everything wobbles, nobody can stand still.", w: 1, events: ["temblor", "temblor", "temblor"],
+    ev: { temblor() { shake = Math.min(2, shake + 1.6); slipT = Math.max(slipT, 2.2); hitStop(.1); sfx("boom"); caption("EARTHQUAKE!", true, 1500);
+      for (const a of ag) { if (Math.random() < .035 && !(a.air > 0)) toss(a, .8 + Math.random() * .8, .6); a.vx += (Math.random() - .5) * 2.4; a.vy += (Math.random() - .5) * 2.4; } } } },
+  { id: "bees", icon: "🐝", name: "Killer bees", desc: "Someone knocked over a beehive. A buzzing cloud chases the crowd around the venue.", w: 1, events: ["abejas", "abejas"],
+    ev: { abejas() { const side = Math.random() < .5, y = rnd(24, 54);
+      addMover({ kind: "bee_swarm", air: true, h: 2.2, x: side ? -3 : WW + 3, y, pts: [crowdPoint(), crowdPoint(), crowdPoint(), [side ? WW + 5 : -5, y]], speed: 2.8, r: .5, push: 0, scare: 4.2, say: "BZZZZZZZ!", sayEvery: 2.2,
+        tick(m) { if (Math.random() < .02) pop(m.x, m.y - 1, ["MY FACE!", "NOT THE BEES!", "RUN!", "I'M ALLERGIC!"][(Math.random() * 4) | 0]); } });
+      caption("Killer bees! Run!", true, 1600); } } },
   { id: "disco", icon: "🪩", name: "Disco inferno", desc: "The DJ refuses to stop dropping the beat. Every drop, everybody jumps.", w: 1, dropMul: .35, bounce: 2.2 },
 );
 const MODS_BY_ID = Object.fromEntries(MODS.map(m => [m.id, m]));
