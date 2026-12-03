@@ -113,7 +113,11 @@ SCENES.cocina = {
     else addMover({ kind: "kit_ant", ambient: true, x: side ? -2 : WW + 2, y, pts: [[side ? WW + 3 : -3, y + rnd(-4, 4)]], speed: 1.1, r: .5, push: 10, scare: 0, say: ["EXCUSE ME, CRUMB COMING THROUGH", "THIS ONE'S FOR THE QUEEN", "UNION BREAK IN 5"][(Math.random() * 3) | 0], sayEvery: 5 });
   },
   onStart() { KIT.trapCd = [0, 0, 0]; KIT.tick = 0; KIT.slip = null; },
-  fx(g) {   // the slipper's shadow grows on the floor before it lands: a fair warning
+  fx(g) {
+    const now = performance.now() / 1000;
+    for (const [x, y, r] of KIT.hot) { const k = .12 + .1 * Math.sin(now * 3 + x); const gr = g.createRadialGradient(x, y, .1, x, y, r); gr.addColorStop(0, `rgba(255,120,40,${k.toFixed(3)})`); gr.addColorStop(1, "rgba(255,120,40,0)"); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    { const [x, y, dr] = KIT.drain; g.strokeStyle = "rgba(90,130,170,.35)"; g.lineWidth = .08; for (let k = 0; k < 3; k++) { g.beginPath(); for (let i = 0; i <= 30; i++) { const an = i / 30 * 4 + now * 2 + k * 2.1, rr = dr * (1 - i / 34); g.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } g.stroke(); } }   // the drain swirls
+    // the slipper's shadow grows on the floor before it lands: a fair warning
     const s = KIT.slip; if (!s) return; const q = Math.min(1, (performance.now() - s.t0) / 1200);
     g.fillStyle = `rgba(20,10,20,${(.15 + .4 * q).toFixed(3)})`; g.beginPath(); g.ellipse(s.x, s.y, 1 + 1.6 * q, 2.2 + 3 * q, 0, 0, 7); g.fill();
     g.strokeStyle = `rgba(255,80,160,${(.5 + .5 * Math.sin(performance.now() / 60)).toFixed(3)})`; g.lineWidth = .15; g.beginPath(); g.ellipse(s.x, s.y, 2.8, 5.4, 0, 0, 7); g.stroke();
