@@ -1,7 +1,7 @@
 // Human Tsunami · animals, cars and objects that cut through the crowd
 // ===== Things that happen in the crowd: animals, cars and objects =====
 let blackT = 0, black = 0;  // blackout: seconds left and visible darkness (0..1)
-let movers = [], performers = [], pops = [], eventT = 0, MPUSH = 2, MPRES = .4, MSCARE = 4;
+let finalT = 0, EXTRA_EV = [], movers = [], performers = [], pops = [], eventT = 0, MPUSH = 2, MPRES = .4, MSCARE = 4;
 const rnd = (a, b) => a + Math.random() * (b - a);
 function pop(x, y, text, h) {
   // don't stack the same sound effect on top of itself
@@ -236,8 +236,13 @@ function stepMovers() {
   if (phase === "show" || phase === "evac") {
     eventT -= DT;
     if (eventT <= 0 && movers.filter(m => !m.fixture).length < 16) {
-      const pool = chaosMode ? chaosPool() : scene.events.concat(MOD && MOD.events || []);
-      spawnEvent(pool[(Math.random() * pool.length) | 0]); eventT = (phase === "show" ? rnd(5.5, 8.5) : rnd(9, 13)) * diff().ev;
+      const pool = chaosMode ? chaosPool() : scene.events.concat(MOD && MOD.events || [], EXTRA_EV);
+      // final stretch: in the last third of the show the venue turns up the heat (faster events, sometimes two at once on Hard and Nightmare)
+      const late = phase === "show" && fullAt && t - fullAt > SHOW_TIME * .62;
+      if (late && !finalT && !demo) { finalT = 1; caption("FINAL STRETCH! Everything happens faster now", true, 2200); if (typeof sfx === "function") sfx("horn"); surgeT = Math.max(surgeT, 2.5); }
+      spawnEvent(pool[(Math.random() * pool.length) | 0]);
+      if (late && DIFF !== "classic" && !sandbox && Math.random() < (DIFF === "nightmare" ? .45 : .25)) later(1.4, () => { if (phase === "show") spawnEvent(pool[(Math.random() * pool.length) | 0]); });
+      eventT = (phase === "show" ? rnd(5.5, 8.5) : rnd(9, 13)) * diff().ev * (late ? .7 : 1);
     }
   }
   for (const m of movers) {

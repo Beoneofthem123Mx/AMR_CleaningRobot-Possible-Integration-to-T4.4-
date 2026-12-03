@@ -586,7 +586,8 @@ function start(mod) {
   UNM = demo || sandbox ? 0 : clamp(1 - planSafety() / PLAN_NEED(), 0, 1);
   ROUTE.done = false;
   FOAM_K = .7 - .1 * upg("foam"); AID_DMG = .75 - .15 * upg("medic"); AID_HEAL = 1.4 + .4 * upg("medic");
-  phase = "show"; t = 0; spawned = 0; fullAt = 0; surgeT = 0; ag = []; fallen = []; movers = []; pops = []; eventT = 7; ambientT = 5; windF = { x: 0, t: 0 }; ola = null; rockets = []; sparks = []; puffs = []; cheerT = 0; evacuated = 0; evacT = 0; calmT = 0; setDead(0, true); resetFx();
+  phase = "show"; t = 0; spawned = 0; fullAt = 0; surgeT = 0; ag = []; fallen = []; movers = []; pops = []; eventT = 7; finalT = 0; EXTRA_EV = DIFF === "classic" || sandbox ? [] : GENERIC_EVENTS.slice().sort(() => Math.random() - .5).slice(0, DIFF === "nightmare" ? 2 : 1);   // harder shows borrow surprise visitors from other venues
+   ambientT = 5; windF = { x: 0, t: 0 }; ola = null; rockets = []; sparks = []; puffs = []; cheerT = 0; evacuated = 0; evacT = 0; calmT = 0; setDead(0, true); resetFx();
   caption("The gates are open!", false, 2200); ui();
   if (!demo) { VOICE.ann = Math.random() < .5 ? "male" : "female"; announce("go"); if (Math.random() < .6) setTimeout(() => hype("fight"), 1300); }
   if (MOD.uniform) MOD.uc = (Math.random() * SHIRTS.length) | 0;
