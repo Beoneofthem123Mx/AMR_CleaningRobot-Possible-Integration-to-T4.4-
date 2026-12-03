@@ -146,7 +146,8 @@ function ui() {
     const pm = $("#planmeter"), show = phase === "plan" && !demo && !sandbox && !(typeof EDIT !== "undefined" && EDIT); pm.hidden = !show;
     if (show) { const v = clamp(planSafety() / PLAN_NEED(), 0, 1), col = v < .35 ? "#ff4d3d" : v < .7 ? "#ffb238" : v < 1 ? "#d7f53a" : "#2fd16a";
       $("#pmfill").style.width = (v * 100).toFixed(0) + "%"; $("#pmfill").style.background = col;
-      $("#pmtxt").textContent = v < .05 ? "UNMANAGED" : v < .35 ? "CHAOTIC" : v < .7 ? "SHAKY" : v < 1 ? "ALMOST" : "SOLID"; $("#pmtxt").style.color = col; }
+      $("#pmtxt").textContent = v < .05 ? "UNMANAGED" : v < .35 ? "CHAOTIC" : v < .7 ? "SHAKY" : v < 1 ? "ALMOST" : "SOLID"; $("#pmtxt").style.color = col;
+      const pd = $("#pmdiff"); if (pd) { const dn = sandbox ? "classic" : DIFF; pd.textContent = (dn === "nightmare" ? "☠ " : dn === "hard" ? "🔥 " : "") + DIFF_LEVELS[dn].name.toUpperCase(); pd.className = dn; } }
   }
   const plan = phase === "plan";
   $("#cFence").textContent = sandbox ? "∞" : `$${Math.round(fenceLeft())}`;

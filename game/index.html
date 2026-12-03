@@ -329,6 +329,8 @@ body.photo .photohint.fade { animation: photofade 3.2s forwards; } @keyframes ph
 .card h3.wsh { margin: 14px 0 6px; font-size: .95rem; text-transform: uppercase; color: #ffd23a; }
 .edevents button.on { background: #111214; color: #ffd23a; }
 .planmeter { position: absolute; right: 12px; top: 12px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 7px 11px; border-radius: 12px; background: rgba(18,19,26,.85); color: #fff; font-size: .62em; font-weight: 900; letter-spacing: .06em; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.planmeter small { font: 800 .72em Rubik, system-ui, sans-serif; letter-spacing: .06em; padding: 1px 7px; border-radius: 6px; background: #2b2f35; color: #c9ced6; }
+.planmeter small.hard { background: #7a3a12; color: #ffd9a8; } .planmeter small.nightmare { background: #6a0f1a; color: #ffb0b8; }
 .planmeter i { width: 9em; height: .9em; border-radius: .45em; background: #33363d; overflow: hidden; display: block; } .planmeter b { display: block; height: 100%; width: 0; transition: width .25s, background .25s; }
 .planmeter em { font-style: normal; }
 .upg .pips em { display: inline-block; width: 18px; height: 6px; border-radius: 3px; background: #d6d1c4; margin: 4px 3px 0 0; } .upg .pips em.on { background: #2fae5a; }
@@ -382,7 +384,7 @@ body.photo .photohint.fade { animation: photofade 3.2s forwards; } @keyframes ph
       </div>
       <div class="caption" id="caption">You plan it</div>
       <div class="status" id="status" hidden><canvas id="hourglass" width="9" height="13"></canvas><span id="statusTxt"></span></div>
-      <div class="planmeter" id="planmeter" hidden><span>CROWD CONTROL</span><i><b id="pmfill"></b></i><em id="pmtxt"></em></div>
+      <div class="planmeter" id="planmeter" hidden><span>CROWD CONTROL</span><i><b id="pmfill"></b></i><em id="pmtxt"></em><small id="pmdiff"></small></div>
       <div class="modchip" id="mod" hidden></div>
       <div class="abdchip" id="abd" hidden></div>
       <div class="overlay" id="overlay"><div class="card" id="card"></div></div>
