@@ -162,6 +162,24 @@ colors. Finishing with zero trampled earns three stars, and stars unlock new ven
 Fences and guards also work against the chaos: animals and vehicles that bump into them turn
 around.
 
+## Difficulty
+
+Options → **Difficulty** cycles Classic, **Hard** (the default) and Nightmare. Hard brings 15% more
+people, 12% less fence budget, faster events, stricter 1- and 2-star thresholds and a slightly
+lower crush threshold, and pays 20% more tickets; Nightmare pushes all of that further (30% more
+people, 22% less budget, near-constant events) and pays 50% more. The current level shows under
+the crowd-control meter while planning and on the results card. Sandbox always plays as Classic.
+
+Every show now **escalates**: in its last third a FINAL STRETCH starts (a surge, a red pulse at the
+screen edges, faster events, and on Hard/Nightmare sometimes two events at once), and harder shows
+borrow one or two surprise visitors from other venues. The venues that had the fewest events of
+their own got new ones: a stadium streaker chased by stewards and a giant tifo, a runaway parade
+balloon and a skater crew in the city, a street magician in the plaza, a conga line on the cruise,
+a betting-slip storm at the racetrack, an alien probe drone, a tortilla avalanche, a sock cannon,
+a cousins' brawl at the wedding, a bubble-bath rink, the candidate's selfie walk, a paparazzi
+swarm, a Geiger hot spot, smoke grenades, a grandma tour group in the metro, a piñata at the market
+and a bus horn blast at the terminal.
+
 ## Surprises every match
 
 - **Today's twist**: when the gates open, a roulette picks a surprise: free wifi in one corner, an
