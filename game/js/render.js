@@ -1772,6 +1772,13 @@ function updateFxLayer(live) {
   g.scale(k, k);
   drawWear(g, live); drawSnow(g, live);
   drawPuddles(g);
+  if (phase === "show" || phase === "evac") for (const m of movers) {   // heavy things on the move paint red chevrons ahead of them: where they are going next
+    if (m.air || !(m.push >= 35) || m.beh === "static" || m.ang === undefined) continue;
+    const pu = .45 + .35 * Math.sin(performance.now() / 120), ca = Math.cos(m.ang), sa = Math.sin(m.ang), w = Math.max(.6, m.r * .8);
+    g.save(); g.strokeStyle = `rgba(255,60,40,${pu.toFixed(3)})`; g.lineWidth = .22; g.lineCap = "round";
+    for (const d of [m.r + 1.2, m.r + 2.4, m.r + 3.6]) { const cx = m.x + ca * d, cy = m.y + sa * d; g.beginPath(); g.moveTo(cx - ca * .5 - sa * w, cy - sa * .5 + ca * w); g.lineTo(cx, cy); g.lineTo(cx - ca * .5 + sa * w, cy - sa * .5 - ca * w); g.stroke(); }
+    g.restore();
+  }
   if ((phase === "show" || phase === "evac") && MOD && MOD.id === "disco") {   // mirror-ball specks sweeping over the floor
     const tt = performance.now() / 1000, cx = WW / 2, cy = SH * .4; g.save(); g.globalCompositeOperation = "lighter";
     for (let i = 0; i < 90; i++) { const a = i * 2.39996 + tt * (.35 + (i % 3) * .05), d = 3 + (i * 7.3 % 1) * Math.max(WW, SH) * .45, x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * 1.3;
