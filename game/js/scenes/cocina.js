@@ -111,7 +111,12 @@ SCENES.cocina = {
     if (Math.random() < .5) addMover({ kind: "kit_fly", ambient: true, air: true, h: 3 + Math.random() * 2, x: side ? -3 : WW + 3, y, pts: [crowdPoint(), crowdPoint(), [side ? WW + 4 : -4, y + rnd(-10, 10)]], speed: 3.5, r: .3, push: 0, scare: 1.2, say: "BZZZZZ", sayEvery: 3 });
     else addMover({ kind: "kit_ant", ambient: true, x: side ? -2 : WW + 2, y, pts: [[side ? WW + 3 : -3, y + rnd(-4, 4)]], speed: 1.1, r: .5, push: 10, scare: 0, say: ["EXCUSE ME, CRUMB COMING THROUGH", "THIS ONE'S FOR THE QUEEN", "UNION BREAK IN 5"][(Math.random() * 3) | 0], sayEvery: 5 });
   },
-  onStart() { KIT.trapCd = [0, 0, 0]; KIT.tick = 0; },
+  onStart() { KIT.trapCd = [0, 0, 0]; KIT.tick = 0; KIT.slip = null; },
+  fx(g) {   // the slipper's shadow grows on the floor before it lands: a fair warning
+    const s = KIT.slip; if (!s) return; const q = Math.min(1, (performance.now() - s.t0) / 1200);
+    g.fillStyle = `rgba(20,10,20,${(.15 + .4 * q).toFixed(3)})`; g.beginPath(); g.ellipse(s.x, s.y, 1 + 1.6 * q, 2.2 + 3 * q, 0, 0, 7); g.fill();
+    g.strokeStyle = `rgba(255,80,160,${(.5 + .5 * Math.sin(performance.now() / 60)).toFixed(3)})`; g.lineWidth = .15; g.beginPath(); g.ellipse(s.x, s.y, 2.8, 5.4, 0, 0, 7); g.stroke();
+  },
   build() {
     const C = KIT.cake;
     rect(C.x0, C.y0, C.x1, C.y1, "cake");
@@ -240,13 +245,13 @@ SCENES.cocina = {
       caption("The cleaning robot woke up! It thinks you are dirt", true, 2200);
     },
     chancla() {
-      const [x, y] = crowdPoint(); pop(x, y - 2, "INCOMING SLIPPER!");
+      const [x, y] = crowdPoint(); pop(x, y - 2, "INCOMING SLIPPER!"); KIT.slip = { x, y, t0: performance.now() };
       caption("Someone upstairs yelled 'I SAW ONE!'", true, 1800);
       later(1.2, () => {
         if (phase !== "show" && phase !== "evac") return;
         addMover({ kind: "kit_slipper", beh: "static", x, y, life: 2.5, r: 1.2, push: 0 });
         for (const a of ag) { const dx = a.x - x, dy = a.y - y, d = Math.hypot(dx, dy); if (d < 3.4 && !(a.springy && yeet(a, dx, dy))) toss(a, 2 + Math.random() * 2, .9 + Math.random() * .4); else if (d < 6 && d > .01) { a.vx += dx / d * 3; a.vy += dy / d * 3; } }
-        pop(x, y - 1.5, "THWACK!"); shockwave(x, y, true); shake = Math.min(1.5, shake + 1); hitStop(.2); sfx("boom");
+        KIT.slip = null; pop(x, y - 1.5, "THWACK!"); shockwave(x, y, true); shake = Math.min(1.5, shake + 1); hitStop(.2); sfx("boom");
       });
     },
     spray() {
