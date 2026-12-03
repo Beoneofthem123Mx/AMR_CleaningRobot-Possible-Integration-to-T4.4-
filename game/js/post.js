@@ -2,6 +2,10 @@
 // Everything is drawn into an HDR target first, then composited with ACES tone mapping.
 const POST = { on: true, ready: false, w: 0, h: 0, rt: {}, mat: {}, quad: null, cam: null, scn: null, dof: .4, bloom: .6 };
 
+// a gentle colour grade per venue: [r, g, b multipliers, saturation multiplier]
+const VENUE_GRADE = { zombie: [.94, 1.06, .98, 1.05], nuclear: [.95, 1.07, .94, 1], ovni: [.93, 1.04, 1.07, 1.05], laboratorio: [.94, 1.03, 1.08, 1],
+  cocina: [1.07, 1.01, .9, 1.05], taco: [1.06, 1.01, .92, 1.08], beach: [1.03, 1.01, .96, 1.08], crucero: [.98, 1.01, 1.04, 1.05], guerra: [1.03, 1, .9, .85],
+  trono: [1.06, 1.03, .9, 1.04], arena: [1.02, .97, 1.04, 1.1], ciudad: [.96, .98, 1.08, 1.05], estadio: [1, 1.02, .98, 1.08], procesion: [1.06, .99, .9, 1], marcha: [1.02, 1, .96, 1] };
 function postMat(frag, uniforms) {
   return new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false,
     vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }", fragmentShader: frag });
@@ -22,7 +26,7 @@ function initPost() {
         c += (texture2D(t, vUv + dir * 1.3846154).rgb + texture2D(t, vUv - dir * 1.3846154).rgb) * .3162162;
         c += (texture2D(t, vUv + dir * 3.2307692).rgb + texture2D(t, vUv - dir * 3.2307692).rgb) * .0702703;
         gl_FragColor = vec4(c, 1.); }`, { t: { value: null }, dir: { value: new THREE.Vector2() } });
-    POST.mat.comp = postMat(`uniform sampler2D tS, tD, tB0, tB1, tB2, tZ; uniform float bloom, dof, focus, vig, sat, warm, ca, ao, near, far; uniform vec2 px; varying vec2 vUv;
+    POST.mat.comp = postMat(`uniform sampler2D tS, tD, tB0, tB1, tB2, tZ; uniform float bloom, dof, focus, vig, sat, warm, ca, ao, near, far; uniform vec2 px; uniform vec3 tint; varying vec2 vUv;
       float viewZ(vec2 uv) { float z = texture2D(tZ, uv).x * 2. - 1.; return 2. * near * far / (far + near - z * (far - near)); }
       void main() {
         // chromatic aberration on impacts: red and blue slide apart from the center
@@ -40,7 +44,7 @@ function initPost() {
         float d = abs(vUv.y - focus); c = mix(c, texture2D(tD, vUv).rgb, smoothstep(.16, .5, d) * dof);
         c += (texture2D(tB0, vUv).rgb * .55 + texture2D(tB1, vUv).rgb * .75 + texture2D(tB2, vUv).rgb) * bloom;
         float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l), c, sat); c = pow(c, vec3(1.07)) * 1.03;
-        c *= vec3(1. + warm, 1., 1. - warm);
+        c *= vec3(1. + warm, 1., 1. - warm) * tint;   // per-venue colour grade
         { float lum = dot(c, vec3(.2126, .7152, .0722));   // split tone: teal-ish shadows, warm highlights (a gentle film look)
           c += mix(vec3(-.012, .004, .022), vec3(.02, .008, -.016), smoothstep(.15, .8, lum)); }
         vec2 q = vUv - .5; c *= 1. - vig * dot(q, q) * 1.8;
@@ -50,7 +54,7 @@ function initPost() {
         gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.;  // dither against banding
       }`, { tS: { value: null }, tD: { value: null }, tB0: { value: null }, tB1: { value: null }, tB2: { value: null }, tZ: { value: null },
         ca: { value: 0 }, ao: { value: 0 }, near: { value: 1 }, far: { value: 500 }, px: { value: new THREE.Vector2() },
-        bloom: { value: .6 }, dof: { value: .4 }, focus: { value: .5 }, vig: { value: .35 }, sat: { value: 1.12 }, warm: { value: .02 } });
+        tint: { value: new THREE.Vector3(1, 1, 1) }, bloom: { value: .6 }, dof: { value: .4 }, focus: { value: .5 }, vig: { value: .35 }, sat: { value: 1.12 }, warm: { value: .02 } });
     POST.ready = true;
   } catch (e) { POST.on = false; }
 }
@@ -83,7 +87,8 @@ function postLook() {
   POST.bloom += ((night ? 1.7 : .8) + (typeof black !== "undefined" ? black * .6 : 0) - POST.bloom) * .1;
   POST.dof += ((slow ? .95 : live ? .6 : .3) - POST.dof) * .08;
   const c = POST.mat.comp.uniforms;
-  c.bloom.value = POST.bloom; c.dof.value = POST.dof; c.vig.value = night ? .3 : .26; c.sat.value = night ? 1.15 : 1.12; c.warm.value = night ? 0 : .025;
+  const gr = VENUE_GRADE[sceneKey] || [1, 1, 1, 1]; c.tint.value.x += (gr[0] - c.tint.value.x) * .05; c.tint.value.y += (gr[1] - c.tint.value.y) * .05; c.tint.value.z += (gr[2] - c.tint.value.z) * .05;
+  c.bloom.value = POST.bloom; c.dof.value = POST.dof; c.vig.value = night ? .3 : .26; c.sat.value = (night ? 1.15 : 1.12) * (VENUE_GRADE[sceneKey] || [1, 1, 1, 1])[3]; c.warm.value = night ? 0 : .025;
   POST.mat.bright.uniforms.thr.value = night ? (typeof cine !== "undefined" && cine > .01 ? .75 : .56) : 2.0;   // the street camera is close to lit windows: less glow
 }
 function renderFrame() {
