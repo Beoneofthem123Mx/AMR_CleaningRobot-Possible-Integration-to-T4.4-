@@ -239,12 +239,20 @@ SCENES.cocina = {
     const wall = (w, x, z, ry) => { for (const [m, h, y] of [[tileM, 6, 3], [wallM, 22, 17]]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); pl.position.set(x, y, z); pl.rotation.y = ry; pl.receiveShadow = true; grp.add(pl); } };
     wall(WW + 4, 20, -1.2, 0); wall(SH + 14, -1.5, SH / 2, Math.PI / 2); wall(SH + 14, WW + 1.5, SH / 2, -Math.PI / 2); wall(WW + 4, 20, SH + 6, Math.PI);
     for (let x = 1; x < WW; x += 2) part(grp, "box", "#a8c4d0", .05, 6, .05, x, 3, -1.15);   // grout lines on the back wall
+    // on the counters: a toaster, a knife block, a jar of sugar and a coffee maker; pans hanging on the wall; a window with the moon
+    part(grp, "box", mat("#c9ced6", { metalness: .7, roughness: .25 }), 3.2, 2.2, 2.2, 4, 10.5, 3); for (const x of [3.3, 4.7]) part(grp, "box", "#151617", .9, .1, 1.6, x, 11.62, 3);
+    part(grp, "box", "#7a4a2a", 1.4, 2.4, 1.4, 7.5, 10.6, 2); for (let i = 0; i < 4; i++) part(grp, "box", "#151617", .2, 1, .3, 7.1 + i * .27, 12.2, 2);
+    part(grp, "cyl", mat("#dff4ff", { transparent: true, opacity: .5, roughness: .1 }), .9, 2.4, .9, 33.5, 10.6, 3); part(grp, "cyl", "#ffffff", .8, 1.4, .8, 33.5, 10.1, 3); part(grp, "cyl", "#d8322b", .95, .3, .95, 33.5, 11.9, 3);
+    part(grp, "box", "#2b2f35", 2.6, 3.4, 2.4, 37.5, 11.1, 2.5); part(grp, "cyl", mat("#dff4ff", { transparent: true, opacity: .45 }), .8, 1.4, .8, 37.5, 10.3, 3.6); part(grp, "box", basic("#ff3b2f"), .2, .2, .05, 38.4, 12, 3.72);
+    for (const [x, r, c] of [[9.5, 1.3, "#2b2f35"], [12.5, 1, "#b8603a"], [27.5, 1.1, "#2b2f35"], [30.5, .8, "#b8603a"]]) { const pan = part(grp, "cyl", c, r, .2, r, x, 17, -.9); pan.rotation.x = Math.PI / 2; part(grp, "box", c, .2, 1.8, .15, x, 17 + r + .8, -.95); }
+    { part(grp, "box", "#8a6a4a", 9.4, 6.4, .3, 20, 25, -1.05); part(grp, "box", basic("#1a2550"), 8.6, 5.6, .1, 20, 25, -.88); part(grp, "sph", basic("#f4f0c8"), .9, .9, .1, 22.5, 26.3, -.8);
+      for (let i = 0; i < 12; i++) part(grp, "sph", basic("#ffffff"), .06, .06, .05, 16.2 + (i * 7.3) % 8, 22.6 + (i * 3.1) % 5, -.8); part(grp, "box", "#8a6a4a", .2, 5.6, .15, 20, 25, -.82); part(grp, "box", "#8a6a4a", 8.6, .2, .15, 20, 25, -.82); }
     // the kitchen wall behind the cake: a clock that says 3:00
     const c = document.createElement("canvas"); c.width = c.height = 128; const x2 = c.getContext("2d");
     x2.fillStyle = "#f4f4f0"; x2.beginPath(); x2.arc(64, 64, 60, 0, 7); x2.fill(); x2.strokeStyle = "#151617"; x2.lineWidth = 6; x2.stroke();
     x2.lineWidth = 8; x2.beginPath(); x2.moveTo(64, 64); x2.lineTo(64, 24); x2.moveTo(64, 64); x2.lineTo(96, 64); x2.stroke();
     const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
-    const clock = new THREE.Mesh(new THREE.CircleGeometry(2, 32), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); clock.position.set(20, 15, -1.1); grp.add(clock);
+    const clock = new THREE.Mesh(new THREE.CircleGeometry(2, 32), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); clock.position.set(32, 19, -1.1); grp.add(clock);
   },
   ev: {
     robot(side) {
