@@ -1356,7 +1356,8 @@ const OUTFITS = [null, null, null, null,
   { n: "superhero", b: "#2f6fc4", l: "#d8322b", p(pt) { pt("b", -.24, 1.0, 0, .05, 1.0, .6, "#d8322b"); pt("b", .2, 1.68, 0, .03, .08, .3, "#111214"); pt("s", .25, 1.12, 0, .8, .9, .3, "#ffd23a"); } },
   { n: "roach", b: "#5a2e14", l: "#3a1e0c", s: "#6b3a1c", p(pt, a) {   // a cartoon cockroach on two legs: big shell, antennae, two extra arms
       pt("s", -.11, 1.16, 0, 3.3, 4.9, 3.1, ["#4a2410", "#3e1e0c", "#5a2c12"][(a.ph * 3) % 3 | 0]); pt("b", -.4, 1.2, 0, .02, .78, .02, "#1e0c04");
-      for (const z of [-1, 1]) { pt("b", .13, 2.02, z * .09, .025, .55, .025, "#2a1206", -.55); pt("s", .32, 2.22, z * .09, .3, .3, .3, "#2a1206"); pt("b", .03, 1.02, z * .25, .05, .05, .28, "#3a1e0c"); } } },
+      const wg = Math.sin((a.wp || 0) * 1.3 + a.ph) * .22;   // antennae twitch as they scurry
+      for (const z of [-1, 1]) { pt("b", .13, 2.02, z * .09, .025, .55, .025, "#2a1206", -.55 + wg * z); pt("s", .32 + wg * z * .12, 2.22 - Math.abs(wg) * .05, z * .09, .3, .3, .3, "#2a1206"); pt("b", .03, 1.02, z * .25, .05, .05, .28, "#3a1e0c"); } } },
   { n: "wizard", b: "#5f3d8a", l: "#3a2a5a", p(pt) { pt("c", -.02, 2.08, 0, 2.2, 3.4, 2.2, "#5f3d8a"); pt("b", -.02, 1.84, 0, .5, .03, .5, "#5f3d8a"); pt("s", .2, 1.42, 0, 1.3, 2.4, 1.6, "#e8e8e8"); for (let i = 0; i < 3; i++) pt("s", .05, 2.0 + i * .14, .13 - i * .04, .35, .35, .35, "#ffd23a"); } },
 ];
 const OUTFIT_ID = Object.fromEntries(OUTFITS.map((o, i) => o && [o.n, i]).filter(Boolean));
