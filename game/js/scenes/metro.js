@@ -18,7 +18,7 @@ SCENE_PERSONS.metro_busker = { body: "#a98bff", legs: "#2b2f35", hat: "hair", ha
 SCENE_MODELS.metro_rat = (g) => { part(g, "sph", "#6b6f76", .25, .14, .14, 0, .14, 0); part(g, "sph", "#6b6f76", .12, .1, .1, .25, .17, 0); part(g, "cyl", "#d9a0a0", .015, .35, .015, -.35, .1, 0).rotation.z = Math.PI / 2; toyEyes(g, .32, .22, .05, .035); };
 SCENES.metro = {
   name: "Rush Hour Metro", tag: "Next train in 2 minutes (lie)", outside: "#55585e", bulbH: 2.8, music: "edm",
-  light: { sky: 0xe8f0ff, ground: 0x4a4d55, hemi: .55, sun: 0xf0f6ff, sunI: .95 }, crowd: 3200, fenceBudget: 80, maxGates: 5, guards: 4,
+  light: { sky: 0xe8f0ff, ground: 0x4a4d55, hemi: .55, sun: 0xf0f6ff, sunI: .95 }, crowd: 3500, fenceBudget: 74, maxGates: 5, guards: 4,
   gates: [F, T, F, T, F, T, F], noSlots: [0], slotWhy: "That's the side track", unlock: 44,
   intro: "Rush hour on the metro platform. Trains come in on the back track and on the side track, one at a time; everyone squeezes into the doors until the train is full, then the next one comes on the OTHER track. Boarding counts as getting home.",
   acts: ["Mind the gap!", "Doors closing!", "Please move down inside the car!", "Next train!"],

@@ -13,7 +13,7 @@ SCENE_MODELS.term_bus = (g, u, m) => {
 SCENE_MODELS.term_cart = (g) => { part(g, "box", "#9aa0a8", 1.2, .1, .8, 0, .4, 0); for (let i = 0; i < 4; i++) part(g, "box", ["#d8322b", "#2f7fd6", "#ffd23a", "#3a3d45"][i], .5, .4, .6, (i % 2 - .5) * .55, .65 + (i >> 1) * .42, 0); for (const z of [-.3, .3]) for (const x of [-.5, .5]) { const w = part(g, "cyl", "#151617", .12, .06, .12, x, .12, z); w.rotation.x = Math.PI / 2; } };
 SCENES.terminal = {
   name: "The Bus Terminal", tag: "Your bus is the one leaving", outside: "#5d6168", bulbH: 2.6, music: "lounge",
-  light: { sky: 0xfff6e0, ground: 0x55585e, hemi: .58, sun: 0xfff0d8, sunI: 1.05 }, crowd: 3000, fenceBudget: 85, maxGates: 5, guards: 4,
+  light: { sky: 0xfff6e0, ground: 0x55585e, hemi: .58, sun: 0xfff0d8, sunI: 1.05 }, crowd: 3400, fenceBudget: 78, maxGates: 5, guards: 4,
   gates: [F, T, F, T, F, T, F], unlock: 50,
   intro: "Friday 6 pm at the bus terminal. Buses pull into five bays at random, fill up and leave; the crowd runs to whichever doors are open. Boarding counts as getting home. Queues help. Nobody makes queues.",
   acts: ["Now boarding!", "Last call!", "Have your ticket ready!", "Departing in 1 minute!"],

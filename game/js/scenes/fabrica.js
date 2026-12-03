@@ -13,7 +13,7 @@ SCENE_MODELS.fab_box = (g, u, m) => { u.ball = pivot(g, 0, .45, 0); part(u.ball,
 const FAB_SAYS = ["HARD HATS ON!", "FREE SAMPLES AT THE END!", "DON'T TOUCH THE RED BUTTON", "THAT'S NOT A SLIDE!", "MIND THE BELT!"];
 SCENES.fabrica = {
   name: "Factory Open Day", tag: "Mind the conveyor belt", outside: "#6b6f76", bulbH: 3.2, music: "edm",
-  light: { sky: 0xfff4e0, ground: 0x5a5a5a, hemi: .58, sun: 0xfff0d8, sunI: 1.05 }, crowd: 2700, fenceBudget: 95, maxGates: 5, guards: 4,
+  light: { sky: 0xfff4e0, ground: 0x5a5a5a, hemi: .58, sun: 0xfff0d8, sunI: 1.05 }, crowd: 3000, fenceBudget: 88, maxGates: 5, guards: 4,
   gates: [F, T, F, T, F, T, F], unlock: 38,
   intro: "The rubber-duck factory opens its doors. The free samples are at the back, behind two conveyor belts that carry anyone who steps on them sideways, and three ovens nobody should hug.",
   acts: ["Samples for everyone!", "Watch the belts!", "Hard hats on!", "Fresh from the oven!"],
