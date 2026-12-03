@@ -1,0 +1,126 @@
+// Human Tsunami · reinforcements: new events for the venues that had the fewest of their own
+// (loaded after every venue file; each block adds models, events, newspaper lines and the event to the venue's pool)
+function addVenueEvents(key, evs, lines, weight) {
+  const sc = SCENES[key]; if (!sc) return;
+  sc.ev = sc.ev || {}; sc.lines = sc.lines || {};
+  for (const [k, fn] of Object.entries(evs)) { sc.ev[k] = fn; for (let i = 0; i < (weight || 2); i++) sc.events.push(k); }
+  Object.assign(sc.lines, lines);
+}
+const nearAg = (x, y, r) => ag.filter(a => (a.x - x) ** 2 + (a.y - y) ** 2 < r * r);
+
+// ---------- Stadium: a streaker chased by stewards, and a giant tifo flag rolled over the stands ----------
+SCENE_PERSONS.est_streaker = { body: "#f1c9a5", legs: "#f1c9a5", hat: "hair", hatCol: "#e3b23c", skin: "#f1c9a5",
+  extra(g, u, b) { part(b, "box", "#d8322b", .05, .5, .7, -.24, 1.1, 0).rotation.z = .3;   // a flag worn as a cape, and nothing else
+    part(b, "box", "#ffd23a", .25, .12, .3, .02, .78, 0); } };
+SCENE_MODELS.est_tifo = (g, u, m) => {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 128; const x = c.getContext("2d");
+  x.fillStyle = m.col || "#d8322b"; x.fillRect(0, 0, 256, 128); x.fillStyle = "#ffd23a"; x.fillRect(0, 50, 256, 28);
+  x.font = "900 34px Rubik, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#ffffff"; x.fillText(m.txt || "WE ♥ YOU", 128, 64);
+  const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5, 12, 4), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: .8 }));
+  f.rotation.x = -Math.PI / 2; f.castShadow = true; g.add(f);
+  const P = f.geometry.attributes.position, base = Float32Array.from(P.array);
+  u.anim = (tt) => { for (let i = 0; i < P.count; i++) P.setZ(i, base[i * 3 + 2] + Math.sin(tt * 3 + base[i * 3] * .8) * .25); P.needsUpdate = true; };
+};
+addVenueEvents("estadio", {
+  streaker(side) {
+    const y = rnd(24, 50), pts = Array.from({ length: 6 }, () => crowdPoint()).concat([[side ? WW + 4 : -4, y]]);
+    addMover({ kind: "est_streaker", x: side ? -2 : WW + 2, y, pts, speed: 4.2, r: .45, push: 18, scare: 2, say: "WOOOOOO!", sayEvery: 2.2 });
+    for (let n = 0; n < 3; n++) later(.8 + n * .5, () => { if (phase !== "show" && phase !== "evac") return;
+      addMover({ kind: "bodyguard", x: side ? -2 : WW + 2, y: y + rnd(-3, 3), pts: pts.slice(), speed: 3.6, r: .5, push: 24, scare: 1.8, say: n ? "" : "COME BACK HERE!", sayEvery: 3 }); });
+    caption("A streaker is loose in the stands! The stewards are on it (they are not)", true, 2200);
+  },
+  tifo() {
+    const y = rnd(26, 52), col = Math.random() < .5 ? "#d8322b" : "#1f4fa8";
+    addMover({ kind: "est_tifo", air: true, h: 2.6, x: -6, y, pts: [[WW + 7, y + rnd(-4, 4)]], speed: 2, r: 3, push: 0, scare: 0, col, txt: col === "#d8322b" ? "CHAMPIONS" : "WE BELIEVE",
+      tick(m) { for (const a of nearAg(m.x, m.y, 3.4)) { a.vx *= .9; a.vy *= .9; a.p += .02; } if (Math.random() < .006) pop(m.x, m.y - 2, "WHO TURNED OFF THE SUN?"); } });
+    caption("A giant flag is rolling over the crowd. Nobody under it can see a thing", true, 2000);
+  },
+}, { streaker: "A streaker crossed the whole stadium wearing only a flag, chased by three stewards wearing far too much.", tifo: "A tifo the size of a tennis court rolled over the crowd; the people underneath missed two goals." });
+
+// ---------- The City: a runaway parade balloon and a gang of skaters ----------
+SCENE_MODELS.city_balloon = (g, u) => {
+  const c = "#ff6fb1", b = pivot(g, 0, 0, 0); u.b = b;
+  part(b, "sph", c, 1.6, 1.3, 2.4, 0, 0, 0); part(b, "sph", c, 1.1, 1.1, 1.1, 0, .9, 2.2);
+  for (const s of [-1, 1]) { part(b, "sph", c, .45, .9, .45, s * .9, -1, 1.2); part(b, "sph", c, .45, .9, .45, s * .9, -1, -1.2); part(b, "sph", basic("#ffffff"), .22, .22, .22, s * .4, 1.2, 3); part(b, "sph", c, .4, .9, .25, s * .7, 1.9, 2); }
+  part(b, "sph", "#111214", .25, .2, .2, 0, .7, 3.25);
+  for (let i = 0; i < 4; i++) { const r = part(g, "cyl", "#f4f4f0", .02, 4, .02, Math.cos(i * 1.6) * .8, -3, Math.sin(i * 1.6) * .8); r.rotation.z = (i % 2 - .5) * .4; }
+  u.anim = (tt) => { b.rotation.z = Math.sin(tt * 1.3) * .2; b.rotation.y = Math.sin(tt * .6) * .5; };
+};
+SCENE_PERSONS.city_skater = { body: "#2b2f35", legs: "#3a5f8a", hat: "cap", hatCol: "#d8322b",
+  extra(g, u, b) { part(g, "box", "#e3b23c", .25, .06, .9, 0, .08, 0); for (const z of [-.3, .3]) for (const x of [-.08, .08]) part(g, "cyl", "#f4f4f0", .05, .04, .05, x, .03, z); } };
+addVenueEvents("ciudad", {
+  globo(side) {
+    const y = rnd(24, 52);
+    addMover({ kind: "city_balloon", air: true, h: 5, x: side ? -5 : WW + 5, y, pts: [crowdPoint(), crowdPoint(), [side ? WW + 7 : -7, y]], speed: 1.6, r: 2.4, push: 0, scare: 3, say: "BOING... BOING...", sayEvery: 3,
+      tick(m) { m.h = 4.2 + Math.sin(m.t * 1.4) * 1.6; if (m.h < 3) for (const a of nearAg(m.x, m.y, 2.6)) { const dx = a.x - m.x, dy = a.y - m.y, d = Math.hypot(dx, dy) || 1; a.vx += dx / d * .6; a.vy += dy / d * .6; } } });
+    caption("A giant parade balloon broke its ropes and is bouncing off the crowd", true, 2000);
+  },
+  skaters(side) {
+    const y = rnd(30, 56);
+    for (let n = 0; n < 6; n++) addMover({ kind: "city_skater", x: (side ? -2 : WW + 2) + (side ? -1 : 1) * n * 1.2, y: y + rnd(-2, 2), pts: [crowdPoint(), [side ? WW + 4 : -4, y + rnd(-6, 6)]], speed: 4.5 + Math.random(), r: .4, push: 20, scare: 1.4, say: n ? "" : "OLLIEEEE!", sayEvery: 2.5 });
+    caption("A skater crew is cutting through the crowd", true, 1800);
+  },
+}, { globo: "A giant inflatable dog escaped the parade and spent the night bouncing off the crowd like a pink pinball.", skaters: "A crew of skaters treated the crowd as a skate park; the crowd disagreed loudly." });
+
+// ---------- The Plaza: a street magician (and his rabbit) ----------
+SCENE_PERSONS.plaza_mago = { body: "#1b1d22", legs: "#1b1d22", hat: "none", skin: "#f1c9a5",
+  extra(g, u, b) { part(b, "cyl", "#111214", .16, .4, .16, -.02, 1.98, 0); part(b, "cyl", "#111214", .26, .03, .26, -.02, 1.79, 0); part(b, "box", "#d8322b", .05, .9, .7, -.24, 1.05, 0); } };
+SCENE_MODELS.plaza_rabbit = (g, u) => { part(g, "sph", "#f4f4f0", .3, .28, .4, 0, .3, 0); part(g, "sph", "#f4f4f0", .2, .2, .2, 0, .55, .3); for (const s of [-1, 1]) part(g, "sph", "#f4f4f0", .06, .3, .04, s * .08, .85, .3); };
+addVenueEvents("plaza", {
+  mago() {
+    const [x, y] = crowdPoint();
+    addMover({ kind: "plaza_mago", beh: "static", x, y, life: 9, r: .45, push: 0, say: "PICK A CARD!", sayEvery: 3 });
+    tempAttract(x, y, 2.6, 6, .45); flash = Math.max(flash, .5);
+    later(4, () => { if (phase !== "show" && phase !== "evac") return; pop(x, y - 1.4, "TA-DA!"); for (let k = 0; k < 10; k++) puff(x + rnd(-1, 1), y + rnd(-1, 1), .5, "#c7a6ff", .5, 1.4, .6);
+      addMover({ kind: "plaza_rabbit", x, y, pts: [crowdPoint(), crowdPoint(), [openGateX(), SH + 3]], speed: 4, r: .3, push: 6, scare: 2.4, say: "SQUEAK!", sayEvery: 2, small: true }); });
+    caption("A street magician is drawing a crowd... careful, it's a big crowd", true, 2000);
+  },
+}, { mago: "A street magician made a rabbit appear; it then made half the crowd disappear in a panic." }, 3);
+
+// ---------- The Cruise: a conga line through the deck ----------
+addVenueEvents("crucero", {
+  conga(side) {
+    const y = rnd(22, 50), pts = Array.from({ length: 5 }, () => crowdPoint()).concat([[side ? WW + 4 : -4, y]]);
+    for (let n = 0; n < 12; n++) addMover({ kind: n ? "tio" : "mariachi", x: (side ? -2 : WW + 2) + (side ? -1 : 1) * n * .9, y, pts: pts.slice(), speed: 1.6, r: .42, push: 16, scare: .8, say: n ? "" : "CONGAAA!", sayEvery: 2.4 });
+    caption("A conga line is snaking across the deck. It is recruiting", true, 2000);
+  },
+}, { conga: "A conga line of 12 uncles snaked across the whole deck and recruited three lifeguards." }, 3);
+
+// ---------- The Racetrack: losing betting slips blow over the crowd ----------
+addVenueEvents("hipodromo", {
+  boletos() {
+    const [x, y] = crowdPoint();
+    for (let k = 0; k < 30; k++) later(k * .05, () => puff(x + rnd(-6, 6), y + rnd(-5, 5), 6 + Math.random() * 3, Math.random() < .5 ? "#f4f4f0" : "#ffe9a8", .18, 2.2, -1.6));
+    tempAttract(x, y, 3, 5, .5); pop(x, y - 1, "I HAD THE WINNER!"); windF = { x: Math.random() < .5 ? 1 : -1, t: 3.6 };
+    caption("A gust blew everyone's betting slips away. Everyone is chasing paper", true, 2000);
+  },
+}, { boletos: "A gust blew ten thousand losing betting slips over the crowd, and everyone chased them anyway." }, 3);
+
+// ---------- The UFO landing: a probe drone zapping volunteers ----------
+SCENE_MODELS.ovni_probe = (g, u) => {
+  part(g, "cyl", mat("#c9ced6", { metalness: .8, roughness: .2 }), .6, .2, .6, 0, 0, 0); part(g, "sph", mat("#7dff6a", { transparent: true, opacity: .6 }), .3, .25, .3, 0, .15, 0);
+  u.eye = part(g, "sph", basic("#7dff6a"), .12, .12, .12, 0, -.15, 0);
+  u.anim = (tt) => { g.rotation.y = tt * 3; u.eye.scale.setScalar(.8 + .4 * Math.abs(Math.sin(tt * 8))); };
+};
+addVenueEvents("ovni", {
+  sonda(side) {
+    const y = rnd(22, 52);
+    addMover({ kind: "ovni_probe", air: true, h: 3.2, x: side ? -3 : WW + 3, y, pts: [crowdPoint(), crowdPoint(), crowdPoint(), [side ? WW + 5 : -5, y]], speed: 2.4, r: .4, push: 0, scare: 1.5, say: "SAMPLE REQUIRED.", sayEvery: 3.5,
+      tick(m) { m.zt = (m.zt || 0) - DT; if (m.zt <= 0) { m.zt = 1.2; const v = nearAg(m.x, m.y, 2.2)[0]; if (v && toss(v, 2.8, 1.1)) { pop(v.x, v.y - 1, "BZZZT!"); for (let k = 0; k < 6; k++) sparks.push({ x: v.x, y: v.y, h: 1.5, vx: rnd(-2, 2), vy: rnd(-2, 2), vh: rnd(1, 3), col: "#7dff6a", life: .5 }); } } } });
+    caption("An alien probe is collecting 'volunteers'", true, 1900);
+  },
+}, { sonda: "An alien probe zapped volunteers at random; three of them asked for a second go." }, 3);
+
+// ---------- The Taco Fest: giant tortillas rolling downhill ----------
+SCENE_MODELS.taco_tortilla = (g, u) => {
+  const w = pivot(g, 0, .9, 0), t = part(w, "cyl", "#f0d48a", .9, .12, .9, 0, 0, 0); t.rotation.x = Math.PI / 2;
+  for (let i = 0; i < 6; i++) part(w, "sph", "#c8964a", .12, .12, .05, Math.cos(i * 1.1) * .5, Math.sin(i * 1.1) * .5, .07);
+  u.anim = (tt) => { w.rotation.z = -tt * 5; };
+};
+addVenueEvents("taco", {
+  tortillas(side) {
+    for (let n = 0; n < 5; n++) addMover({ kind: "taco_tortilla", beh: "bounce", x: side ? 2 : WW - 2, y: rnd(24, 56), vx: (side ? 1 : -1) * rnd(3.5, 5.5), vy: rnd(-1.5, 1.5), r: .9, push: 22, life: 11, say: n ? "" : "TORTILLAAAS!", sayEvery: 3 });
+    caption("The tortilla machine went haywire! Giant tortillas are rolling through", true, 2000);
+  },
+}, { tortillas: "The tortilla machine jammed on 'family size' and five wheels of tortilla rolled through the crowd." }, 3);
