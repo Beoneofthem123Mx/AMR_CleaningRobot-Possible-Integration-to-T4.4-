@@ -1,3 +1,11 @@
+// difficulty: bigger crowds, tighter budgets, more frequent events, stricter stars and a lower crush threshold
+const DIFF_LEVELS = {
+  classic:   { name: "Classic",   crowd: 1,    budget: 1,   ev: 1,   star: 1,   pcrit: 1,   desc: "The original balance: room to experiment." },
+  hard:      { name: "Hard",      crowd: 1.15, budget: .88, ev: .8,  star: .7,  pcrit: .95, desc: "15% more people, 12% less fence budget, events come faster and the stars are stricter." },
+  nightmare: { name: "Nightmare", crowd: 1.3,  budget: .78, ev: .62, star: .45, pcrit: .9,  desc: "30% more people, 22% less budget, near-constant chaos and almost no margin for a single pancake." },
+};
+let DIFF = "hard"; try { const d = localStorage.getItem("mh.diff"); if (DIFF_LEVELS[d]) DIFF = d; } catch (e) { /* no storage */ }
+const diff = () => (typeof sandbox !== "undefined" && sandbox) ? DIFF_LEVELS.classic : DIFF_LEVELS[DIFF];
 // Human Tsunami · venue, flow fields, crowd and phases
 // an unmanaged crowd: the less the player placed, the wilder people get (UNM 1 = nothing placed at all)
 let UNM = 0, LAZY = false;
@@ -356,7 +364,7 @@ function step() {
       if (!demo && Math.random() < .6) pop(a.x, a.y - 1, ["OOF!", "CRUNCH!", "I'M OK!", "10/10 LANDING", "SPLAT!"][(Math.random() * 5) | 0]);
       for (const b of ag) if (b !== a && (b.x - a.x) ** 2 + (b.y - a.y) ** 2 < 1.2) { b.vx += (b.x - a.x) * 3; b.vy += (b.y - a.y) * 3; toss(b, .8, .6); }   // knocks the neighbours over
     } }
-    const pc = PCRIT * (MOD && MOD.pcritMul || 1) * (1 - .3 * UNM) * (bm("probe") ? 1.2 : 1) * (1 + .08 * tourN("chill"));
+    const pc = PCRIT * diff().pcrit * (MOD && MOD.pcritMul || 1) * (1 - .3 * UNM) * (bm("probe") ? 1.2 : 1) * (1 + .08 * tourN("chill"));
     // first aid tents: people nearby get patched up, so squeezes hurt half as much and heal faster
     let aid = false; if (medics.length) for (const md of medics) if ((a.x - md.x) ** 2 + (a.y - md.y) ** 2 < 36) { aid = true; break; }
     if (a.gear === "ducks") a.p *= .8;
@@ -572,7 +580,7 @@ function start(mod) {
   planFences = fences.map(f => ({ ax: f.ax, ay: f.ay, bx: f.bx, by: f.by, len: f.len, type: f.type }));
   if (!demo) { lastFalls = []; lastFallsScene = sceneKey; }
   if (!canStart()) return;
-  MOD = mod || MODS_BY_ID.normal; CROWD = Math.min(5800, Math.round(scene.crowd * (isBig() && !demo ? BIG_CROWD : 1) * (MOD.crowdMul || 1) * (sandbox && !demo ? sandCrowd : 1)));
+  MOD = mod || MODS_BY_ID.normal; CROWD = Math.min(5800, Math.round(scene.crowd * (demo ? 1 : diff().crowd) * (isBig() && !demo ? BIG_CROWD : 1) * (MOD.crowdMul || 1) * (sandbox && !demo ? sandCrowd : 1)));
   clearAttractor(); clearAlt(); abducted = 0; slipT = 0; timers = []; attrT = 0; eventLog = new Set(); mega = { n: 3 + upg("battery") + 2 * tourN("mega"), active: [] }; megaUsed = false;
   LAZY = !demo && !sandbox && fences.length === 0 && guards.length === 0 && props.length === 0;
   UNM = demo || sandbox ? 0 : clamp(1 - planSafety() / PLAN_NEED(), 0, 1);
@@ -601,7 +609,7 @@ function finish() {
   phase = "done";
   const stuck = ag.length, pct = (dead + stuck) / CROWD;
   // nothing placed at all = no stars, whatever happened: you have to plan something
-  const stars = LAZY ? 0 : dead === 0 && stuck === 0 ? 3 : pct <= .015 ? 2 : pct <= .05 ? 1 : 0;
+  const stars = LAZY ? 0 : dead === 0 && stuck === 0 ? 3 : pct <= .015 * diff().star ? 2 : pct <= .05 * diff().star ? 1 : 0;
   LAST_EARN = 0;
   if (sandbox || sceneKey === "custom") { showReport(stars, stuck, []); ui(); return; }   // sandbox and custom venues: nothing is saved, nothing is earned
   const st = loadStats(); st.shows++; st.trampled += dead; st.abducted += abducted; st.saved += evacuated; if (stars === 3) st.perfect++; st.worst = Math.max(st.worst, dead); saveJSON("mh.stats", st);

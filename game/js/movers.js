@@ -237,7 +237,7 @@ function stepMovers() {
     eventT -= DT;
     if (eventT <= 0 && movers.filter(m => !m.fixture).length < 16) {
       const pool = chaosMode ? chaosPool() : scene.events.concat(MOD && MOD.events || []);
-      spawnEvent(pool[(Math.random() * pool.length) | 0]); eventT = phase === "show" ? rnd(5.5, 8.5) : rnd(9, 13);
+      spawnEvent(pool[(Math.random() * pool.length) | 0]); eventT = (phase === "show" ? rnd(5.5, 8.5) : rnd(9, 13)) * diff().ev;
     }
   }
   for (const m of movers) {

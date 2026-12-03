@@ -206,7 +206,7 @@ function loadScene(key) {
   loadShop(); STEWARD_R = 3 + .7 * upg("steward"); GUARD_CALM = 3.6 * (1 + .15 * upg("calm"));
   TOD = TODS[(Math.random() * TODS.length) | 0];
   if (typeof TRACK_PICK !== "undefined") TRACK_PICK.key = "";   // and maybe the other song   // a different light on every visit
-  sceneKey = key; scene = SCENES[key]; CROWD = scene.crowd; FENCE_BUDGET = Math.round(scene.fenceBudget * (isBig() ? 1.35 : 1) * (1 + .15 * upg("budget"))); MAX_GATES = sandbox ? SLOTS : scene.maxGates;
+  sceneKey = key; scene = SCENES[key]; CROWD = scene.crowd; FENCE_BUDGET = Math.round(scene.fenceBudget * diff().budget * (isBig() ? 1.35 : 1) * (1 + .15 * upg("budget"))); MAX_GATES = sandbox ? SLOTS : scene.maxGates;
   if (TOUR) { FENCE_BUDGET = Math.round(FENCE_BUDGET * (1 + .2 * tourN("budget"))); MAX_GATES += tourN("gate"); }
   gates = scene.gates.slice(); fences = []; planFences = null; guards = []; props = []; performers = scene.performers();
   SLOT_XS = null; SLOT_BAD = []; ROUTE = { side: 0, ey0: 0, ey1: 0, b: false, bx: 0, by: 0, done: false }; buildWorld();
