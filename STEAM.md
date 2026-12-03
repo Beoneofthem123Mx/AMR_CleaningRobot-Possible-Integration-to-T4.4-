@@ -81,6 +81,7 @@ The game already unlocks them. Create them under *Stats & Achievements* with the
 | `PERFECT_MERCADO`    | No Haggling Needed       | The Market with zero pancaked and nobody stuck |
 | `PERFECT_LABORATORIO`| Controlled Experiment    | Secret Lab Open House with zero pancaked and nobody stuck |
 | `PERFECT_TERMINAL`   | On Schedule              | The Bus Terminal with zero pancaked and nobody stuck |
+| `PERFECT_COCINA`     | Clean Kitchen            | The Kitchen at 3 AM with zero pancaked and nobody stuck |
 | `TOUR_COMPLETE`      | Roadie                   | Finish a World Tour without it being cancelled |
 | `TOUR_FLAWLESS`      | Legendary Tour           | Finish a World Tour with three stars in every show |
 
@@ -98,6 +99,8 @@ Secret achievements (hidden until unlocked; mark them *Hidden* in Steamworks). T
 | `SECRET_LUCKY` | Lucky Bastards | A meteor hit the venue and pancaked nobody. |
 | `SECRET_SHOPAHOLIC` | Retail Therapy | Someone carried nine shopping bags at once. |
 | `SECRET_PANCAKE_FAN` | Pancake Enthusiast | You clicked the PANCAKED counter 25 times. Why? |
+| `SECRET_NIGHTMARE` | Sleep Is For The Weak | Three stars on Nightmare difficulty. |
+| `SECRET_ROACH_KING` | Long Live The King | Three stars in the kitchen: every cockroach reached the cake. |
 
 
 Easter eggs (one hidden object per venue, double-click it; also *Hidden*). The game sends `SECRET_EGG_<VENUE>`:

@@ -9,6 +9,8 @@ const SECRETS = {
   TILT:         { icon: "🎰", name: "TILT!", desc: "50 pinball falls in one show.", hint: "Ding ding ding ding…" },
   LUCKY:        { icon: "☄️", name: "Lucky Bastards", desc: "A meteor hit the venue and pancaked nobody.", hint: "Aim for the empty bits." },
   SHOPAHOLIC:   { icon: "🛍️", name: "Retail Therapy", desc: "Someone carried nine shopping bags at once.", hint: "One more shop. Just one more." },
+  NIGHTMARE:    { icon: "☠️", name: "Sleep Is For The Weak", desc: "Three stars on Nightmare difficulty.", hint: "Turn the difficulty all the way up. Then don't let anyone fall." },
+  ROACH_KING:   { icon: "🪳", name: "Long Live The King", desc: "Three stars in the kitchen: every cockroach reached the cake.", hint: "Crumbs, frosting, and absolutely no slippers." },
   PANCAKE_FAN:  { icon: "🥞", name: "Pancake Enthusiast", desc: "You clicked the PANCAKED counter 25 times. Why?", hint: "It's right there at the top. Just… click it." },
 };
 const SEC = { yeets: 0, pinball: 0, badge: 0 };   // per-show counters

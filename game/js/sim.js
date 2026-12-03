@@ -425,6 +425,8 @@ function awardMedals(stars, stuck, megaUsed) {
   const got = [], spent = typeof fenceUsed === "function" ? fenceUsed() : 0, pct = (dead + stuck) / CROWD;
   if (dead + stuck <= 5 && spent <= 200) got.push("budget");
   if (stars === 3 && guards.length === 0 && !megaUsed) got.push("handsoff");
+  if (stars === 3 && DIFF === "nightmare" && !sandbox && typeof unlockSecret === "function") unlockSecret("NIGHTMARE");
+  if (stars === 3 && sceneKey === "cocina" && typeof unlockSecret === "function") unlockSecret("ROACH_KING");
   if (chaosMode && pct < .01) got.push("chaos");
   if (dead >= 500) got.push("disaster");
   if (dead + stuck <= 5 && gates.every((g, i) => g === scene.gates[i])) got.push("architect");
