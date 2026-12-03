@@ -360,6 +360,8 @@ body.photo .photohint.fade { animation: photofade 3.2s forwards; } @keyframes ph
 .ftypes.compact button { padding: 4px 8px; font-size: .78rem; gap: 4px; white-space: nowrap; }
 .ftypes.compact button:not(.live):not(.on):not([data-pw="mega"]) .pn { display: none; }
 @media (max-width: 1250px) { .ftypes.compact button:not(.on):not([data-pw="mega"]) .pn { display: none; } }
+#statusTxt.final { color: #ff5a4a; animation: finalpulse .6s ease-in-out infinite alternate; }
+@keyframes finalpulse { from { opacity: 1; } to { opacity: .55; } }
 </style>
 </head>
 <body>

@@ -163,6 +163,7 @@ function frame(now, fixed) {
     $("#statusTxt").textContent = phase === "show"
       ? (spawned < CROWD ? `Entering ${spawned} / ${CROWD}` : `Show on · ends in ${Math.max(0, Math.ceil(fullAt + SHOW_TIME - t))} s`) + ` · Megaphone ${mega.n}`
       : `Evacuating · ${ag.length} left` + (ff ? ` · ▶▶ all calm, fast-forward` : ` · Megaphone ${mega.n}`);
+    $("#statusTxt").classList.toggle("final", phase === "show" && !!finalT);   // the clock turns red and pulses in the final stretch
   } else if (phase === "plan") stepPreview(real);
   camKeys(real);
   updateFx(real * (phase === "show" || phase === "evac" ? sp : 1));
