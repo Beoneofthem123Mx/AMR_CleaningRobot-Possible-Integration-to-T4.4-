@@ -203,3 +203,90 @@ SCENE_MODELS.bee_swarm = (g, u) => {
   u.bees = Array.from({ length: 18 }, (_, i) => { const p = pivot(g, 0, 0, 0); part(p, "sph", "#ffd23a", .13, .1, .1, 0, 0, 0); part(p, "box", "#151617", .04, .11, .11, 0, 0, 0); part(p, "sph", mat("#dff4ff", { transparent: true, opacity: .6 }), .08, .02, .1, 0, .08, 0); p.userData.k = i; return p; });
   u.anim = (tt) => u.bees.forEach((p) => { const k = p.userData.k, a = tt * (2 + k % 3) + k * 1.7; p.position.set(Math.cos(a) * (.6 + (k % 4) * .25), Math.sin(tt * 5 + k) * .5, Math.sin(a * 1.3) * (.6 + (k % 3) * .3)); });
 };
+
+// ---------- third batch: one more signature event for the rest of the venues ----------
+SCENE_MODELS.jellyfish = (g, u) => { const d = part(g, "sph", mat("#ff9ad8", { transparent: true, opacity: .7, roughness: .1 }), .55, .3, .55, 0, .15, 0);
+  for (let i = 0; i < 6; i++) part(g, "cyl", mat("#ffc6ea", { transparent: true, opacity: .6 }), .03, .6, .03, Math.cos(i) * .35, .05, Math.sin(i) * .35).rotation.z = 1.4;
+  u.anim = (tt) => { d.scale.y = .3 + Math.abs(Math.sin(tt * 2)) * .08; }; };
+SCENE_MODELS.zombie_hand = (g, u) => { const p = pivot(g, 0, 0, 0); part(p, "cyl", "#8fbf6a", .1, .8, .1, 0, .4, 0); for (let i = 0; i < 4; i++) part(p, "cyl", "#8fbf6a", .03, .25, .03, -.06 + i * .04, .9, 0); part(p, "box", "#5d6650", .25, .15, .25, 0, .1, 0);
+  const ph = Math.random() * 6; u.anim = (tt) => { p.rotation.z = Math.sin(tt * 4 + ph) * .3; p.position.y = Math.min(0, -1 + tt % 100 * 2); }; };
+addVenueEvents("arena", {
+  plancha() {
+    for (let n = 0; n < 2; n++) later(n * 1.1, () => { if (phase !== "show" && phase !== "evac") return; const [x, y] = crowdPoint();
+      addMover({ kind: "luchador", x, y, pts: [crowdPoint(), [openGateX(), SH + 3]], speed: 1.6, r: .55, push: 30, scare: 1.6, say: "¡PLANCHA!", sayEvery: 3 });
+      pop(x, y - 1.5, "FLYING PLANCHA!"); pushOut(x, y, 3, 2.2, 1.8); shockwave(x, y, true); shake = Math.min(1.4, shake + .7); sfx("boom"); });
+    caption("Two luchadores dove off the top rope INTO the crowd", true, 2000);
+  },
+}, { plancha: "Two luchadores dived off the top rope into the stands; the stands lost." });
+addVenueEvents("zoo", {
+  monos(side) {
+    const y = rnd(24, 54);
+    for (let n = 0; n < 6; n++) addMover({ kind: "monkey", x: side ? -2 - n : WW + 2 + n, y: y + rnd(-3, 3), pts: [crowdPoint(), crowdPoint(), [side ? WW + 4 : -4, y + rnd(-6, 6)]], speed: 3.6, r: .35, push: 12, scare: 2, say: n ? "" : "OOK OOK!", sayEvery: 2,
+      tick(m) { for (const a of nearAg(m.x, m.y, .9)) if (a.acc === 2 || a.acc === 5) { if (typeof loseAcc === "function") loseAcc(a); if (Math.random() < .3) pop(a.x, a.y - 1, "MY HAT!"); } } });
+    caption("The monkeys escaped and they're stealing hats", true, 1900);
+  },
+}, { monos: "A troop of monkeys escaped and went through the crowd stealing hats; they kept the hats." });
+addVenueEvents("rocket", {
+  drones(side) {
+    for (let n = 0; n < 6; n++) { const y = rnd(20, 56);
+      addMover({ kind: "marcha_drone", air: true, h: 5, x: side ? -2 - n * 2 : WW + 2 + n * 2, y, pts: [crowdPoint(), [side ? WW + 4 : -4, y]], speed: 3, r: .4, push: 0, scare: 0, say: n ? "" : "YOUR PACKAGE HAS ARRIVED", sayEvery: 4,
+        tick(m) { if (!m.dropped && m.x > 6 && m.x < WW - 6 && Math.random() < .02) { m.dropped = true; const x = m.x, yy = m.y; later(.4, () => { pop(x, yy - .5, "THUNK!"); pushOut(x, yy, 1.6, 1.5, 1); for (let k = 0; k < 6; k++) puff(x + rnd(-.5, .5), yy + rnd(-.5, .5), .2, "#c8964a", .3, .6, 1); }); } } });
+    }
+    caption("Delivery drones are dropping packages on the crowd. Same-day delivery!", true, 2000);
+  },
+}, { drones: "A fleet of delivery drones dropped forty parcels on the crowd; none of them were for anyone there." });
+addVenueEvents("cheese", {
+  rallado() {
+    const [x, y] = crowdPoint(); pop(x, y - 1, "GRATED CHEESE!"); slipT = Math.max(slipT, 2); tempAttract(x, y, 2.6, 5, .5);
+    for (let k = 0; k < 40; k++) later(k * .05, () => puff(x + rnd(-4, 4), y + rnd(-4, 4), 5 + Math.random() * 3, "#ffd23a", .15, 1.4, -2.4));
+    caption("It's raining grated cheese. Everyone has their mouth open", true, 1900);
+  },
+}, { rallado: "A cheese grater the size of a truck went off over the crowd, and everyone stood with their mouths open." });
+addVenueEvents("beach", {
+  medusas() {
+    for (let n = 0; n < 5; n++) { const [x, y] = crowdPoint(); addMover({ kind: "jellyfish", beh: "static", x, y, life: 10, r: .5, push: 0, scare: 2.4, say: n ? "" : "JELLYFISH!", sayEvery: 4 }); }
+    caption("Jellyfish washed up all over the sand. Nobody wants to step on one", true, 1900);
+  },
+}, { medusas: "The tide left jellyfish all over the sand and the crowd danced around them all afternoon." });
+addVenueEvents("park", {
+  globosagua() {
+    const [x, y] = crowdPoint(); slipT = Math.max(slipT, 1.5); pop(x, y - 1, "WATER BALLOONS!");
+    for (let k = 0; k < 14; k++) later(k * .2, () => { const bx = x + rnd(-5, 5), by = y + rnd(-5, 5); for (let j = 0; j < 6; j++) sparks.push({ x: bx, y: by, h: .5, vx: rnd(-2, 2), vy: rnd(-2, 2), vh: rnd(1, 3), col: "#7fd0ff", life: .5 }); pushOut(bx, by, 1.4, 1.2, 0); });
+    caption("Water balloon fight! Everyone is ducking", true, 1800);
+  },
+}, { globosagua: "A water-balloon fight broke out by the carousel and soaked three mascots and a mayor." });
+addVenueEvents("circo", {
+  piramide() {
+    const [x, y] = crowdPoint(); pop(x, y - 2.5, "TIMBEEER!");
+    later(1, () => { if (phase !== "show" && phase !== "evac") return; pushOut(x, y, 3.2, 2, 2.4); shockwave(x, y, true); shake = Math.min(1.4, shake + .8); hitStop(.15); sfx("crash"); for (let k = 0; k < 12; k++) puff(x + rnd(-2, 2), y + rnd(-2, 2), .3, "#e6dcc4", .4, 1, .8); });
+    caption("The human pyramid is wobbling... it's coming down!", true, 1900);
+  },
+}, { piramide: "The acrobats' human pyramid toppled into the audience, who caught most of it." });
+addVenueEvents("zombie", {
+  manos() {
+    const [x, y] = crowdPoint(); pop(x, y - 1, "THE DEAD RISE!");
+    for (let n = 0; n < 7; n++) addMover({ kind: "zombie_hand", beh: "static", x: x + rnd(-3, 3), y: y + rnd(-3, 3), life: 9, r: .3, push: 0, scare: 2.2 });
+    caption("Hands are bursting out of the cobblestones!", true, 1900);
+  },
+}, { manos: "Hands burst out of the cobblestones to grab ankles; organizers swear they were volunteers." });
+addVenueEvents("procesion", {
+  castillo() {
+    const [x, y] = crowdPoint(); pop(x, y - 2, "FIREWORK TOWER!"); flash = Math.max(flash, .6);
+    for (let k = 0; k < 10; k++) later(k * .3, () => { for (let j = 0; j < 10; j++) sparks.push({ x, y, h: 2 + k * .4, vx: rnd(-4, 4), vy: rnd(-4, 4), vh: rnd(1, 4), col: ["#ffd23a", "#ff5a1f", "#ffffff"][j % 3], life: .9 }); pushOut(x, y, 3.5, .8, 0); });
+    caption("Someone lit the firework tower right in the middle of the crowd", true, 2000);
+  },
+}, { castillo: "The firework tower was lit in the middle of the crowd, which made a lovely, very wide circle." });
+addVenueEvents("fabrica", {
+  espuma() {
+    const [x, y] = crowdPoint(); pop(x, y - 1, "FOAM LEAK!");
+    for (let k = 0; k < 16; k++) later(k * .35, () => { for (let j = 0; j < 6; j++) puff(x + rnd(-4, 4), y + rnd(-4, 4), .4, "#f4f8ff", .7 + Math.random() * .4, 3, .15); for (const a of nearAg(x, y, 4.5)) { a.vx *= .85; a.vy *= .85; } });
+    caption("The foam line burst! A wall of bubbles is swallowing the floor", true, 1900);
+  },
+}, { espuma: "The packing-foam line burst and half the factory floor disappeared under a slow, cheerful wave of bubbles." });
+addVenueEvents("cocina", {
+  hormigas(side) {
+    const y = rnd(20, 56);
+    for (let n = 0; n < 12; n++) addMover({ kind: "kit_ant", x: (side ? -2 : WW + 2) + (side ? -1 : 1) * n * 1.1, y: y + rnd(-.6, .6), pts: [[20, y + rnd(-2, 2)], [side ? WW + 4 : -4, y]], speed: 1.8, r: .45, push: 18, scare: .8, say: n ? "" : "LEFT, RIGHT, LEFT, RIGHT!", sayEvery: 3 });
+    caption("An ant army is marching through. They do not stop for anyone", true, 1900);
+  },
+}, { hormigas: "An army of ants marched straight through the roach party carrying a whole sugar cube; nobody argued." });
