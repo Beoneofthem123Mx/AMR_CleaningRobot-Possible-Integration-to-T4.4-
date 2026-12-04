@@ -315,7 +315,7 @@ function showReport(stars, stuck, fresh) {
           </div>
         </div>
       </div>
-      ${LAST_EARN ? `<p class="earn">+<span class="tix">${LAST_EARN}</span> tickets for the upgrade shop</p>` : ""}
+      ${LAST_EARN ? `<p class="earn">+<span class="tix">${LAST_EARN}</span> tickets for the upgrade shop${!sandbox && DIFF !== "classic" ? ` (${DIFF === "nightmare" ? "+50% Nightmare" : "+20% Hard"} bonus)` : ""}</p>` : ""}
       ${stars < 3 && fallTip() ? `<p class="tip"><b>Safety inspector:</b> ${fallTip()}</p>` : ""}
       ${fresh && fresh.length ? `<div class="newmedals">${fresh.map(m => `<span class="medal got"><i>${MEDALS[m].icon}</i><b>New medal: ${MEDALS[m].name}</b><small>${MEDALS[m].desc}</small></span>`).join("")}</div>` : ""}
     </div>
