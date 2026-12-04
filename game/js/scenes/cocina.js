@@ -115,6 +115,7 @@ SCENES.cocina = {
   onStart() { KIT.trapCd = [0, 0, 0]; KIT.tick = 0; KIT.slip = null; },
   fx(g) {
     const now = performance.now() / 1000;
+    { const F2 = KIT.fridge, gr = g.createLinearGradient(F2.x1, 0, F2.x1 + 3.2, 0); gr.addColorStop(0, "rgba(255,246,200,.42)"); gr.addColorStop(1, "rgba(255,246,200,0)"); g.fillStyle = gr; g.fillRect(F2.x1, F2.y0 + .5, 3.2, F2.y1 - F2.y0 - 1); }   // light spilling from under the fridge door
     for (const [x, y, r] of KIT.hot) { const k = .12 + .1 * Math.sin(now * 3 + x); const gr = g.createRadialGradient(x, y, .1, x, y, r); gr.addColorStop(0, `rgba(255,120,40,${k.toFixed(3)})`); gr.addColorStop(1, "rgba(255,120,40,0)"); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
     { const [x, y, dr] = KIT.drain; g.strokeStyle = "rgba(90,130,170,.35)"; g.lineWidth = .08; for (let k = 0; k < 3; k++) { g.beginPath(); for (let i = 0; i <= 30; i++) { const an = i / 30 * 4 + now * 2 + k * 2.1, rr = dr * (1 - i / 34); g.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } g.stroke(); } }   // the drain swirls
     // the slipper's shadow grows on the floor before it lands: a fair warning
