@@ -298,7 +298,7 @@ to a dark-blue-to-yellow scale with no red/green pairs.
 
 Opening the gates with nothing placed asks once first: an empty plan always scores zero stars.
 
-**TNT barrels and gas tanks** turn up somewhere new on every visit (2 or 3 of them, never in the
+**TNT barrels and gas tanks** turn up somewhere new on every visit (2 or 3 of them on Classic, one more on Hard and two more on Nightmare; never in the
 front rows) and are marked with their blast radius while you plan. They go off when the crowd
 squeezes them, when another explosion is close (chain reactions) or when a kid with a sparkler
 finds them; a TNT barrel blows up after a short fuse, a gas tank shoots across the venue like a

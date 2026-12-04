@@ -22,7 +22,7 @@ SCENE_MODELS.haz_gas = (g, u) => {
 function hazardsPick() {
   HAZ_SPOTS = [];
   if (sceneKey === "custom" || !blockedC) return;
-  const n = 2 + (Math.random() < .5 ? 1 : 0);
+  const n = 2 + (Math.random() < .5 ? 1 : 0) + (typeof DIFF !== "undefined" && !(typeof sandbox !== "undefined" && sandbox) ? (DIFF === "nightmare" ? 2 : DIFF === "hard" ? 1 : 0) : 0);   // harder difficulties hide more of them
   for (let tries = 0; tries < 400 && HAZ_SPOTS.length < n; tries++) {
     const x = 3 + Math.random() * (WW - 6), y = 12 + Math.random() * Math.max(4, FENCE_Y - 20), c = cellOf(x, y);
     if (blockedC[c] || !isFinite(fStage[c]) || fStage[c] < 5) continue;   // never in the front rows: that would always go off
