@@ -59,14 +59,14 @@ cambió alguno, ajusta el tamaño en `steam/art/render.cjs` y vuelve a ejecutar
 **English (principal):**
 
 > A crowd-safety strategy game with real crowd physics. Plan barriers, gates and gadgets, make
-> live calls during the show, read the post-mortem heat map and fix your plan. 29 venues, a level
+> live calls during the show, read the post-mortem heat map and fix your plan. 30 venues, a level
 > editor and thousands of very floppy people. Cheaper than a coffee.
 
 **Español:**
 
 > Un juego de estrategia de seguridad con física de multitudes real. Planea barreras, puertas y
 > gadgets, toma decisiones en vivo durante el show, lee el mapa de calor del desastre y corrige tu
-> plan. 29 escenarios, editor de niveles y miles de personitas muy blanditas. Más barato que un café.
+> plan. 30 escenarios, editor de niveles y miles de personitas muy blanditas. Más barato que un café.
 
 ## 4. Descripción larga ("About This Game")
 
@@ -109,7 +109,7 @@ exit-flow chart shows which gate took everybody. Scrub the replay to watch the c
 
 [h2]Endless venues[/h2]
 [list]
-[*]29 venues, a daily challenge with a new venue and twist every day, Total Chaos mode and Sandbox.
+[*]30 venues, three difficulty levels (Classic, Hard, Nightmare), a daily challenge with a new venue and twist every day, Total Chaos mode and Sandbox.
 [*]World Tour: five random shows in a row, a perk after each one, one pancake allowance and no retries.
 [*]Photo mode (hide the HUD, freeze the chaos, frame the shot), a colour-blind pressure palette and automatic quality that keeps big crowds smooth on modest PCs.
 [*]A level editor: build your own venue, test it and share it on the Steam Workshop (or as a code).
@@ -121,20 +121,20 @@ when squeezed, and go down like rag dolls with X eyes and dizzy stars. Then a ti
 
 [h2]Then watch it go wrong[/h2]
 [list]
-[*]29 venues: a plaza concert, a circus, a stadium, Black Friday at the mall, a cruise ship, the
+[*]30 venues: a plaza concert, a circus, a stadium, Black Friday at the mall, a cruise ship, the
 wedding of the year, a racetrack, the grand opening of a golden toilet, a city festival, a
 political rally for a duck, a giant taco, a UFO landing, an airport, lucha libre, a billionaire's
 rocket launch, free zoo day, a downhill cheese chase, a zombie walk, a free ice cream beach and a
 bootleg theme park, a nuclear plant open day whose reactor heats up when people crowd it, and a battle
 reenactment on a field that was definitely, absolutely cleared of mines. Plus a rubber-duck factory
 with conveyor belts, a town procession, a protest march for longer naps, a rush-hour metro platform
-where trains fill up and leave, a bus terminal, a market full of yelling vendors and a secret lab open house.
-[*]More than 100 events: lions, penguin parades, robot dogs, mariachis, a booster landing next to
+where trains fill up and leave, a bus terminal, a market full of yelling vendors, a secret lab open house and a kitchen at 3 AM where the whole crowd is cockroaches racing a cleaning robot to a dropped birthday cake.
+[*]More than 180 events: lions, penguin parades, robot dogs, mariachis, a booster landing next to
 the crowd, a gorilla that steals a phone, mothers-in-law.
-[*]31 random twists drawn before every show (giant day, raining cows, zombie outbreak...): free wifi in one corner, a downpour, moon gravity,
+[*]34 random twists drawn before every show (giant day, raining cows, a freak snowstorm, an earthquake, killer bees...): free wifi in one corner, a downpour, moon gravity,
 Children's Day, the party uncle.
 [*]Chaos powers: meteors, a giant bowling ball, an anvil, a cow from the sky, banana peels.
-[*]Ten secret achievements nobody will tell you how to get.
+[*]Every show escalates into a final stretch, and secret achievements nobody will tell you how to get.
 [/list]
 
 [h2]Read about it in the morning[/h2]
@@ -172,15 +172,21 @@ pantalla gigante.
 
 [h2]Y luego mira cómo sale mal[/h2]
 [list]
-[*]22 escenarios: un concierto en la plaza, un circo, un estadio, el Viernes Negro, un crucero, la
+[*]30 escenarios: un concierto en la plaza, un circo, un estadio, el Viernes Negro, un crucero, la
 boda del año, un hipódromo, la inauguración de un baño de oro, un festival en la ciudad, el mitin
 de un pato, un taco gigante, el aterrizaje de un ovni, un aeropuerto, lucha libre, el cohete de un
 millonario, el día gratis del zoológico, una carrera de quesos cuesta abajo, una marcha zombi, una
-playa con helado gratis y un parque de diversiones pirata.
-[*]Más de 100 eventos: leones, desfiles de pingüinos, perros robot, mariachis, un propulsor que
-aterriza junto al público, un gorila que roba un celular, suegras.
-[*]13 sorpresas al azar antes de cada show: wifi gratis en una esquina, aguacero, gravedad lunar,
-Día del Niño, el tío de la fiesta.
+playa con helado gratis, un parque de diversiones pirata, una planta nuclear de puertas abiertas,
+una recreación de batalla, una fábrica de patitos de hule, una procesión, una marcha de protesta,
+el metro en hora pico, una terminal de autobuses, un mercado, un laboratorio secreto y una cocina
+a las 3 AM donde toda la multitud son cucarachas que corren hacia un pastel caído, esquivando al
+robot limpiador.
+[*]Más de 180 eventos: leones, desfiles de pingüinos, perros robot, mariachis, un propulsor que
+aterriza junto al público, un gorila que roba un celular, suegras, una chancla gigante.
+[*]34 sorpresas al azar antes de cada show: wifi gratis en una esquina, aguacero, gravedad lunar,
+Día del Niño, el tío de la fiesta, una nevada imposible, un terremoto, abejas asesinas.
+[*]Tres niveles de dificultad (Clásico, Difícil, Pesadilla) y una recta final en cada show donde
+todo se acelera.
 [*]Un megáfono con exactamente tres usos.
 [/list]
 
