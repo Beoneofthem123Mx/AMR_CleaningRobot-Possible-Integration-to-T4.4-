@@ -2,7 +2,7 @@
 const DIFF_LEVELS = {
   classic:   { name: "Classic",   crowd: 1,    budget: 1,   ev: 1,   star: 1,   pcrit: 1,   desc: "The original balance: room to experiment." },
   hard:      { name: "Hard",      crowd: 1.15, budget: .88, ev: .8,  star: .7,  pcrit: .95, desc: "15% more people, 12% less fence budget, events come faster and the stars are stricter. Pays 20% more tickets." },
-  nightmare: { name: "Nightmare", crowd: 1.3,  budget: .78, ev: .62, star: .45, pcrit: .9,  desc: "30% more people, 22% less budget, near-constant chaos and almost no margin for a single pancake. Pays 50% more tickets." },
+  nightmare: { name: "Nightmare", crowd: 1.3,  budget: .78, ev: .62, star: .45, pcrit: .9,  desc: "30% more people, 22% less budget, near-constant chaos, more hidden hazards, one megaphone use fewer and almost no margin for a single pancake. Pays 50% more tickets." },
 };
 let DIFF = "hard"; try { const d = localStorage.getItem("mh.diff"); if (DIFF_LEVELS[d]) DIFF = d; } catch (e) { /* no storage */ }
 const diff = () => (typeof sandbox !== "undefined" && sandbox) ? DIFF_LEVELS.classic : DIFF_LEVELS[DIFF];
