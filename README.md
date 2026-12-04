@@ -167,7 +167,7 @@ around.
 Options → **Difficulty** cycles Classic, **Hard** (the default) and Nightmare. Hard brings 15% more
 people, 12% less fence budget, faster events, stricter 1- and 2-star thresholds and a slightly
 lower crush threshold, and pays 20% more tickets; Nightmare pushes all of that further (30% more
-people, 22% less budget, near-constant events) and pays 50% more. The current level shows under
+people, 22% less budget, near-constant events, an extra hidden hazard and one megaphone use fewer) and pays 50% more. The current level shows under
 the crowd-control meter while planning and on the results card. Sandbox always plays as Classic.
 
 Every show now **escalates**: in its last third a FINAL STRETCH starts (a surge, a red pulse at the
