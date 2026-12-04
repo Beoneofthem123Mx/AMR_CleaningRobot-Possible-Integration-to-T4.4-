@@ -178,7 +178,12 @@ balloon and a skater crew in the city, a street magician in the plaza, a conga l
 a betting-slip storm at the racetrack, an alien probe drone, a tortilla avalanche, a sock cannon,
 a cousins' brawl at the wedding, a bubble-bath rink, the candidate's selfie walk, a paparazzi
 swarm, a Geiger hot spot, smoke grenades, a grandma tour group in the metro, a piñata at the market
-and a bus horn blast at the terminal.
+and a bus horn blast at the terminal. A third batch covers the rest: luchadores diving off the top
+rope into the crowd, hat-stealing monkeys at the zoo, delivery drones dropping parcels at the launch
+pad, grated-cheese rain, jellyfish on the beach, a water-balloon fight in the park, a collapsing
+human pyramid at the circus, zombie hands bursting from the cobblestones, a firework tower in the
+procession, a foam leak at the factory and an ant army marching through the kitchen. Two more
+twists joined the roulette: Earthquake and Killer bees.
 
 ## Surprises every match
 
