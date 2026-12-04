@@ -1717,6 +1717,12 @@ function cineCamera(dt) {
   G3.scene.background.copy(SKY_TMP);
   if (!G3.scene.fog) G3.scene.fog = new THREE.Fog(0xffffff, 30, 190);
   G3.scene.fog.color.copy(SKY_TMP); G3.skirt.visible = true;
+  {   // venue haze and weather: dust over the battlefield, green mist at the reactor, purple fog at the zombie walk; rain and snow close in
+    const vf = VENUE_FOG[sceneKey], snowK = G3.snowK || 0, wet = G3.wet || 0;
+    let near = 30, far = 190; if (vf) { near = vf[0]; far = vf[1]; G3.scene.fog.color.lerp(FOG_TMP.set(vf[2]), vf[3] * (1 - .85 * black)); }
+    near = near * (1 - .5 * Math.max(wet, snowK)); far = far * (1 - .45 * Math.max(wet * .8, snowK)); if (snowK > .01) G3.scene.fog.color.lerp(FOG_TMP.set(0xe8eef6), .5 * snowK);
+    G3.scene.fog.near += (near - G3.scene.fog.near) * .1; G3.scene.fog.far += (far - G3.scene.fog.far) * .1;
+  }
   if (!G3.horizon || G3.horizon.userData.key !== sceneKey) { buildHorizon(); G3.horizon.userData.key = sceneKey; }
   G3.horizon.visible = true;
   const sky = skyDome(), su = sky.material.uniforms; sky.visible = true; sky.position.copy(c.position);
@@ -1985,6 +1991,9 @@ const TODS = [
   { id: "overcast", gold: 0, sun: .55, hemi: 1.18, tint: "#dfe4ea", sky: "#c9d0d8", k: .7 },
 ];
 let TOD = TODS[1]; const TD_COL = new THREE.Color();
+const FOG_TMP = new THREE.Color(), VENUE_FOG = {   // [near, far, colour, how much of it] for the street camera
+  guerra: [14, 120, 0xb8a27a, .55], nuclear: [18, 130, 0x9fd08a, .4], zombie: [10, 95, 0x6a4a9a, .55], ovni: [20, 140, 0x4a8a8a, .35],
+  laboratorio: [22, 150, 0x8ab8d0, .3], procesion: [18, 140, 0xd8c8a8, .4], fabrica: [20, 150, 0xa8a8a0, .35], beach: [40, 230, 0xe8f4ff, .2] };
 const gateBadges = [];
 let CONF_L;
 const EUL = new THREE.Euler();
