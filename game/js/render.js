@@ -1951,6 +1951,21 @@ function drawFlare(g) {
 function drawOverlay() {
   const g = octx; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ov.width, ov.height);
   drawFlare(g);
+  if ((phase === "show" || phase === "evac") && !demo) {   // danger off screen: a red arrow on the edge points at heavy things you can't see
+    const W = ov.width, H = ov.height, m0 = 34; let shown = 0;
+    for (const m of movers) {
+      if (shown >= 4 || m.air || m.fixture || !(m.push >= 25 || m.scare >= 3)) continue;
+      Vproj.set(m.x, 1, m.y).project(G3.camera); let x = Vproj.x, y = Vproj.y; const behind = Vproj.z > 1;
+      if (!behind && Math.abs(x) < .95 && Math.abs(y) < .9) continue;
+      if (behind) { x = -x; y = -y; }
+      const k = 1 / Math.max(Math.abs(x) / .92, Math.abs(y) / .86, 1e-3), ex = (x * k + 1) / 2 * W, ey = (1 - y * k) / 2 * H;
+      const px = Math.min(W - m0, Math.max(m0, ex)), py = Math.min(H - m0 - 60, Math.max(m0 + 60, ey)), an = Math.atan2(-(y), x), pu = .7 + .3 * Math.sin(performance.now() / 140);
+      g.save(); g.translate(px, py); g.rotate(an); g.globalAlpha = pu; g.fillStyle = "#ff3b2f"; g.strokeStyle = "#151617"; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(22, 0); g.lineTo(-10, -14); g.lineTo(-4, 0); g.lineTo(-10, 14); g.closePath(); g.stroke(); g.fill(); g.restore();
+      g.save(); g.globalAlpha = pu; g.font = "900 18px Rubik, system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff"; g.strokeStyle = "#151617"; g.lineWidth = 4;
+      g.strokeText("!", px - Math.cos(an) * 26, py - Math.sin(an) * 26); g.fillText("!", px - Math.cos(an) * 26, py - Math.sin(an) * 26); g.restore(); shown++;
+    }
+  }
   if (finalT && phase === "show" && !demo) {   // final stretch: a red pulse creeps in from the screen edges
     const W = ov.width, H = ov.height, pu = .5 + .5 * Math.sin(performance.now() / 180), gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.hypot(W, H) * .5);
     gr.addColorStop(0, "rgba(255,40,30,0)"); gr.addColorStop(1, `rgba(255,40,30,${(.32 + .2 * pu).toFixed(3)})`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
