@@ -597,6 +597,7 @@ function start(mod) {
   const scr = props.find(p => p.type === "screen");
   if (scr && !MOD.altShare) setAlt(scr.x, scr.y, PROP_TYPES.screen.r + 2.2);
   if (scene.onStart) scene.onStart();
+  if (DIFF === "nightmare" && !sandbox && !demo && !(typeof window !== "undefined" && window.__manual)) later(2.5, () => { if (phase === "show") caption("☠ NIGHTMARE: more people, less budget, no mercy", true, 2200); });
   TwoBody.init(WW, WH); TwoBody.onStumble = (a, depth) => { if (a.springy && !depth && Math.random() < .35 && yeet(a)) return; if (!demo && Math.random() < (depth ? .02 : .06)) pop(a.x, a.y - 1.1, depth ? ["DOMINO!", "NOT ME TOO!", "WHOA-OA!"][(Math.random() * 3) | 0] : ["WHOA!", "OOPS!", "WATCH IT!", "MY BALANCE!"][(Math.random() * 4) | 0]); };
   SHOPPERS = []; shopT = 0; shoutT = 3; insured = 0; resetPowers(); resetSecretCounters(); if (!demo) pmReset(); CRATERS = []; POWER_USED = false; SHOW_LUCKY = false;
   if (!demo && !window.__manual && (NEXT.meteor || NEXT.cow || NEXT.mega || NEXT.lucky)) {   // the deals bought for this show
