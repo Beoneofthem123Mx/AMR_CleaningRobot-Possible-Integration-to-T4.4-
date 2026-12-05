@@ -153,9 +153,9 @@ function showOptions() {
     <label class="opt">Music <input type="range" id="volM" min="0" max="100" value="${pct(AU.musicVol)}"><span id="volMv">${pct(AU.musicVol)}%</span></label>
     <label class="opt">Sound effects <input type="range" id="volS" min="0" max="100" value="${pct(AU.sfxVol)}"><span id="volSv">${pct(AU.sfxVol)}%</span></label>
     <div class="row"><button id="optGfx">Graphics: ${gfx().name}</button><button id="optFps">FPS counter: ${SHOW_FPS ? "on" : "off"}</button></div>
-    <div class="row"><button id="optCalm">Reduce flashing: ${CALM ? "on" : "off"}</button></div>
-    <div class="row"><button id="optDiff">Difficulty: ${DIFF_LEVELS[DIFF].name}</button></div><p class="keys" id="optDiffD">${DIFF_LEVELS[DIFF].desc}</p>
     <p class="keys" id="optGfxD">${gfx().desc}</p>
+    <div class="row"><button id="optDiff">Difficulty: ${DIFF_LEVELS[DIFF].name}</button></div><p class="keys" id="optDiffD">${DIFF_LEVELS[DIFF].desc}</p>
+    <div class="row"><button id="optCalm">Reduce flashing: ${CALM ? "on" : "off"}</button></div><p class="keys">Fewer and softer screen flashes and shakes, no phone camera flashes, no pulsing effects.</p>
     <div class="row"><button id="optFx">Fancy effects: ${POST.on ? "on" : "off"}</button>${window.steam ? '<button id="fs">Full screen (F11)</button>' : ""}</div>
     <p class="keys">Glow, focus blur and contact shading. Turn them off if the game runs slowly (shortcut: G).</p>
     <div class="row"><button id="optFollow">Camera follows the falls: ${FOLLOW_FALLS ? "on" : "off"}</button></div>
