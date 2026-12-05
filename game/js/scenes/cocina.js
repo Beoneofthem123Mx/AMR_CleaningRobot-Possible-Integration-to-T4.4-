@@ -287,7 +287,7 @@ SCENES.cocina = {
       caption("Bug spray! (scent: mountain breeze)", true, 1900);
     },
     luz() {
-      flash = Math.max(flash, 1.2); pop(20, 30, "THE LIGHT! RUN!");
+      flash = Math.max(flash, 1.2); pop(20, 30, "THE LIGHT! RUN!"); if (typeof G3 !== "undefined") G3.boostT = 3.5;
       for (const a of ag) { const dx = a.x - 20, dy = a.y - 34, d = Math.hypot(dx, dy) || 1; a.vx += dx / d * 3.5; a.vy += dy / d * 3.5; a.p += .1; }
       caption("Someone turned on the kitchen light! SCATTER!", true, 2000);
     },

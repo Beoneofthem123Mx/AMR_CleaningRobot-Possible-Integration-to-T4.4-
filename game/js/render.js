@@ -2212,6 +2212,7 @@ function render3D(now, dtR) {
   G3.snowK = (G3.snowK || 0) + ((live && MOD && MOD.snow ? 1 : 0) - (G3.snowK || 0)) * Math.min(1, dtR * .5);
   G3.heatK = (G3.heatK || 0) + ((live && MOD && MOD.id === "heat" && !scene.night ? 1 : 0) - (G3.heatK || 0)) * Math.min(1, dtR * .5);
   if (G3.heatK > .01) { const k = G3.heatK; G3.sun.intensity *= 1 + .22 * k; G3.sun.color.lerp(TD_COL.set(0xffd9a0), .45 * k); G3.hemi.color.lerp(TD_COL.set(0xfff0d0), .3 * k); }   // heatwave: harsh, bleached, orange light
+  if ((G3.boostT || 0) > 0) { G3.boostT -= dtR; const k = Math.min(1, G3.boostT / .6); G3.hemi.intensity *= 1 + 1.4 * k; G3.sun.intensity *= 1 + .8 * k; G3.hemi.color.lerp(TD_COL.set(0xfffbe8), .6 * k); }   // a room light switched on (the kitchen)
   if (G3.grassMat) G3.grassMat.emissive.setScalar(.5 * (G3.snowK || 0) * Math.min(1, (G3.snowA || 0) * 2));   // lawns frost over in the snow
   if (G3.snowK > .01) { const k = G3.snowK; G3.sun.intensity *= 1 - .35 * k; G3.sun.color.lerp(TD_COL.set(0xdfe9ff), .6 * k); G3.hemi.color.lerp(TD_COL.set(0xe8f0ff), .5 * k); G3.hemi.intensity *= 1 + .15 * k; }   // snow: soft, cold, overcast light
   if (td) { G3.sun.intensity *= td.sun; G3.hemi.intensity *= td.hemi; if (td.tint) { G3.sun.color.lerp(TD_COL.set(td.tint), td.k); G3.hemi.color.lerp(TD_COL.set(td.sky), td.k * .7); } }
