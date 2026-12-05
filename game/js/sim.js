@@ -2,7 +2,7 @@
 const DIFF_LEVELS = {
   classic:   { name: "Classic",   crowd: 1,    budget: 1,   ev: 1,   star: 1,   pcrit: 1,   desc: "The original balance: room to experiment." },
   hard:      { name: "Hard",      crowd: 1.15, budget: .88, ev: .8,  star: .7,  pcrit: .95, desc: "15% more people, 12% less fence budget, events come faster and the stars are stricter. Pays 20% more tickets." },
-  nightmare: { name: "Nightmare", crowd: 1.3,  budget: .78, ev: .62, star: .45, pcrit: .9,  desc: "30% more people, 22% less budget, near-constant chaos, more hidden hazards, one megaphone use fewer and almost no margin for a single pancake. Pays 50% more tickets." },
+  nightmare: { name: "Nightmare", crowd: 1.3,  budget: .78, ev: .62, star: .45, pcrit: .9,  desc: "30% more people, 22% less budget, near-constant chaos, more hidden hazards, one megaphone use fewer, an exit that jams on the way out and almost no margin for a single pancake. Pays 50% more tickets." },
 };
 let DIFF = "hard"; try { const d = localStorage.getItem("mh.diff"); if (DIFF_LEVELS[d]) DIFF = d; } catch (e) { /* no storage */ }
 const diff = () => (typeof sandbox !== "undefined" && sandbox) ? DIFF_LEVELS.classic : DIFF_LEVELS[DIFF];
@@ -588,7 +588,7 @@ function start(mod) {
   UNM = demo || sandbox ? 0 : clamp(1 - planSafety() / PLAN_NEED(), 0, 1);
   ROUTE.done = false;
   FOAM_K = .7 - .1 * upg("foam"); AID_DMG = .75 - .15 * upg("medic"); AID_HEAL = 1.4 + .4 * upg("medic");
-  phase = "show"; t = 0; spawned = 0; fullAt = 0; surgeT = 0; ag = []; fallen = []; movers = []; pops = []; eventT = 7; finalT = 0; EXTRA_EV = DIFF === "classic" || sandbox ? [] : GENERIC_EVENTS.slice().sort(() => Math.random() - .5).slice(0, DIFF === "nightmare" ? 2 : 1);   // harder shows borrow surprise visitors from other venues
+  phase = "show"; t = 0; spawned = 0; fullAt = 0; surgeT = 0; ag = []; fallen = []; movers = []; pops = []; eventT = 7; finalT = 0; JAM.done = false; JAM.i = -1; EXTRA_EV = DIFF === "classic" || sandbox ? [] : GENERIC_EVENTS.slice().sort(() => Math.random() - .5).slice(0, DIFF === "nightmare" ? 2 : 1);   // harder shows borrow surprise visitors from other venues
    ambientT = 5; windF = { x: 0, t: 0 }; ola = null; rockets = []; sparks = []; puffs = []; cheerT = 0; evacuated = 0; evacT = 0; calmT = 0; setDead(0, true); resetFx();
   caption("The gates are open!", false, 2200); ui();
   if (!demo) { VOICE.ann = Math.random() < .5 ? "male" : "female"; announce("go"); if (Math.random() < .6) setTimeout(() => hype("fight"), 1300); }
@@ -609,6 +609,7 @@ function start(mod) {
 function startEvac() { for (const a of SHOPPERS) shopOut(a); SHOPPERS = []; if (!demo) { announce("time_over"); setTimeout(() => announce(Math.random() < .6 ? "war_go_go_go" : "war_watch_my_back"), 1500); } phase = "evac"; evacT = 0; surgeT = 0; clearAttractor(); clearAlt(); if (!G3.photo) G3.wantPhoto = true; sfx("siren"); caption("Show's over. Everybody out!", false, 2600); ui(); }
 function finish() {
   if (demo) { startDemo(); return; }
+  if (JAM.i >= 0) { gates[JAM.i] = JAM.k; JAM.i = -1; buildWorld(); }   // never leave the jammed gate closed in the saved plan
   phase = "done";
   const stuck = ag.length, pct = (dead + stuck) / CROWD;
   // nothing placed at all = no stars, whatever happened: you have to plan something
@@ -661,6 +662,7 @@ function backToPlan() {
   guards = guards.filter(g => !g.live); props = props.filter(p => !p.live); RUSH.extra = 0;   // whatever was rushed in during the show goes home
   if (planFences && fences.length !== planFences.length) { fences = planFences.map(f => ({ ...f })); buildWorld(); }
   planFences = null;
+  if (typeof JAM !== "undefined" && JAM.i >= 0) { gates[JAM.i] = JAM.k; JAM.i = -1; }
   phase = "plan"; paused = false; slowT = 0; ag = []; fallen = []; movers = []; pops = []; MOD = null; $("#abd").hidden = true; showModChip(null); clearAttractor(); clearAlt(); spawned = 0; t = 0; evacT = 0; surgeT = 0; setDead(0, true); resetFx();
   hideCard(); caption("You plan it", false, 0); resetPreview(); ui();
 }

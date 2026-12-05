@@ -1,6 +1,7 @@
 // Human Tsunami · animals, cars and objects that cut through the crowd
 // ===== Things that happen in the crowd: animals, cars and objects =====
 let blackT = 0, black = 0;  // blackout: seconds left and visible darkness (0..1)
+const JAM = { done: false, i: -1, k: 0 };
 let finalT = 0, EXTRA_EV = [], movers = [], performers = [], pops = [], eventT = 0, MPUSH = 2, MPRES = .4, MSCARE = 4;
 const rnd = (a, b) => a + Math.random() * (b - a);
 function pop(x, y, text, h) {
@@ -232,6 +233,11 @@ function stepMovers() {
   if (phase === "show") {
     ambientT -= DT;
     if (ambientT <= 0) { ambientT = rnd(9, 15); if (movers.filter(m => m.ambient).length < 3 && movers.filter(m => !m.fixture).length < 14) spawnAmbient(); }
+  }
+  if (phase === "evac" && !JAM.done && !demo && !sandbox && DIFF === "nightmare" && evacT > 2.5) {   // Nightmare: one exit jams for a few seconds on the way out
+    JAM.done = true; const open = []; for (let i = 0; i < SLOTS; i++) if (gates[i]) open.push(i);
+    if (open.length >= 2) { const i = open[(Math.random() * open.length) | 0]; JAM.i = i; JAM.k = gates[i]; gates[i] = 0; buildWorld(); pop(slotX(i), FENCE_Y - 2, "GATE JAMMED!"); sfx("crash"); caption("An exit gate jammed! Everyone has to find another way out", true, 2000);
+      later(7, () => { if (JAM.i >= 0 && phase === "evac") { gates[JAM.i] = JAM.k; buildWorld(); pop(slotX(JAM.i), FENCE_Y - 2, "FIXED IT!"); } JAM.i = -1; }); }
   }
   if (phase === "show" || phase === "evac") {
     eventT -= DT;
