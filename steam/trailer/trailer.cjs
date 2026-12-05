@@ -31,7 +31,7 @@ const SEG = [
   { clip: "metro", warm: 30, secs: B * 4, cam: 1, hot: true, txt: "RUSH HOUR" },
   { clip: "laboratorio", warm: 26, secs: B * 4, cam: 1, ev: [[-1.4, "pollo"], [-.6, "quimicos"]], hot: true },
   { clip: "fabrica", warm: 26, secs: B * 4, cam: 4, cine: [11, 1.3], ev: [[-1.6, "robot"], [.3, "horno"]], follow: "fab_robot", hot: true },
-  { clip: "ovni", warm: 26, secs: B * 4, cam: 0, ev: [[-2, "abduccion"]], hot: true, txt: "28 VENUES" },
+  { clip: "ovni", warm: 26, secs: B * 4, cam: 0, ev: [[-2, "abduccion"]], hot: true, txt: "30 VENUES" },
   { clip: "marcha", warm: 26, secs: B * 4, cam: 1, ev: [[-1.8, "policia"], [-.5, "contra"]], hot: true },
   { clip: "arena", warm: 26, secs: B * 3, cam: 1, ev: [[-1.3, "tope"], [-.4, "sillazo"]], hot: true },
   { clip: "zoo", warm: 26, secs: B * 3, cam: 1, ev: [[-1.6, "giraffe"], [-1.2, "penguins"]], hot: true },
@@ -39,6 +39,7 @@ const SEG = [
   { clip: "viernes", warm: 22, secs: B * 5, cam: 4, cine: [13, 1.3], look: [20, 46], ev: [[.1, "power", "meteor", 20, 46]], hot: true, txt: "DROP METEORS" },
   { clip: "mercado", warm: 24, secs: B * 4, cam: 4, cine: [12, 1.2], look: [20, 40], ev: [[.1, "power", "cow", 20, 40], [1.2, "power", "anvil", 16, 44]], hot: true, txt: "...AND COWS" },
   { clip: "zombie", warm: 26, secs: B * 4, cam: 1, ev: [[-1.2, "horde"]], hot: true, txt: "FLOPPY RAG DOLLS" },
+  { clip: "cocina", warm: 22, secs: B * 4, cam: 4, cine: [10, -1.57], ev: [[-1.6, "robot"]], follow: "kit_robot", hot: true, txt: "EVEN THE COCKROACHES" },
   // live play: the megaphone calms a squeeze, with the in-game controls on screen
   { clip: "estadio", warm: 28, secs: B * 8, cam: 1, bar: true, txt: "THEN SAVE THEM:<br><small>the megaphone calms the crowd, live</small>", ev: [[.6, "mega", 20, 40], [1.8, "mega", 14, 46], [2.8, "mega", 27, 44]] },
   { clip: "arena", warm: 0, secs: B * 7, cam: 0, report: true, zoom: 1.75, txt: "TOMORROW'S HEADLINES" },
