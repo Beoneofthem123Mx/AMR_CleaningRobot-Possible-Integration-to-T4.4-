@@ -71,7 +71,7 @@ function updateFx(dt) {
   cam.z += (tz - cam.z) * kz; cam.y += (ty - cam.y) * kz * (slowT > 0 || free ? 1 : .6); cam.x += (tx - cam.x) * kz;
   const hw = WW / (2 * cam.z), hh = WH / (2 * cam.z);
   cam.x = clamp(cam.x, hw, WW - hw); cam.y = clamp(cam.y, hh, WH - hh);
-  shake *= Math.pow(.03, dt); flash *= Math.pow(.04, dt);
+  shake *= Math.pow(.03, dt); flash *= Math.pow(.04, dt); if (CALM) { flash = Math.min(flash, .15); shake = Math.min(shake, .5); }
   heatMix += ((heat ? 1 : surgeT > 0 ? .45 : 0) - heatMix) * (1 - Math.pow(.015, dt));
   for (const r of rings) r.t += dt; rings = rings.filter(r => r.t < 1.3);
   for (const c of chunks) {   // debris physics
@@ -146,6 +146,8 @@ function drawHourglass() {
 const perf = { n: 0, sum: 0, level: 0 }, live3d = () => phase === "show" || phase === "evac";
 let last = performance.now();
 let paused = false, slowT = 0, focus = null, acc = 0;
+let CALM = false; try { CALM = localStorage.getItem("mh.calm") === "on"; } catch (e) { /* no storage */ }   // reduce flashing (photosensitivity)
+try { document.body.classList.toggle("calm", CALM); } catch (e) { /* no DOM yet */ }
 let SHOW_FPS = false; const fpsC = { n: 0, t: 0 }; try { SHOW_FPS = localStorage.getItem("mh.fps") === "on"; } catch (e) { /* no storage */ }
 function frame(now, fixed) {
   // recording mode (tests/trailer only): frames advance by hand with __game.tick

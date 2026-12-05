@@ -153,6 +153,7 @@ function showOptions() {
     <label class="opt">Music <input type="range" id="volM" min="0" max="100" value="${pct(AU.musicVol)}"><span id="volMv">${pct(AU.musicVol)}%</span></label>
     <label class="opt">Sound effects <input type="range" id="volS" min="0" max="100" value="${pct(AU.sfxVol)}"><span id="volSv">${pct(AU.sfxVol)}%</span></label>
     <div class="row"><button id="optGfx">Graphics: ${gfx().name}</button><button id="optFps">FPS counter: ${SHOW_FPS ? "on" : "off"}</button></div>
+    <div class="row"><button id="optCalm">Reduce flashing: ${CALM ? "on" : "off"}</button></div>
     <div class="row"><button id="optDiff">Difficulty: ${DIFF_LEVELS[DIFF].name}</button></div><p class="keys" id="optDiffD">${DIFF_LEVELS[DIFF].desc}</p>
     <p class="keys" id="optGfxD">${gfx().desc}</p>
     <div class="row"><button id="optFx">Fancy effects: ${POST.on ? "on" : "off"}</button>${window.steam ? '<button id="fs">Full screen (F11)</button>' : ""}</div>
@@ -168,6 +169,7 @@ function showOptions() {
   $("#volM").oninput = e => { setVolume("m", e.target.value / 100); $("#volMv").textContent = e.target.value + "%"; };
   $("#volS").oninput = e => { setVolume("s", e.target.value / 100); $("#volSv").textContent = e.target.value + "%"; sfx("tick"); };
   $("#optGfx").onclick = () => { const ks = Object.keys(GFX_LEVELS); GFX = ks[(ks.indexOf(GFX) + 1) % ks.length]; try { localStorage.setItem("mh.gfx", GFX); } catch (er) { /* no storage */ } applyGfx(); $("#optGfx").textContent = "Graphics: " + gfx().name; $("#optGfxD").textContent = gfx().desc; $("#optFx").textContent = "Fancy effects: " + (POST.on ? "on" : "off"); };
+  $("#optCalm").onclick = () => { CALM = !CALM; try { localStorage.setItem("mh.calm", CALM ? "on" : "off"); } catch (er) { /* no storage */ } $("#optCalm").textContent = "Reduce flashing: " + (CALM ? "on" : "off"); document.body.classList.toggle("calm", CALM); };
   $("#optDiff").onclick = () => { const ks = Object.keys(DIFF_LEVELS); DIFF = ks[(ks.indexOf(DIFF) + 1) % ks.length]; try { localStorage.setItem("mh.diff", DIFF); } catch (er) { /* no storage */ } $("#optDiff").textContent = "Difficulty: " + DIFF_LEVELS[DIFF].name; $("#optDiffD").textContent = DIFF_LEVELS[DIFF].desc; if (phase === "plan" && typeof loadScene === "function") loadScene(sceneKey); };
   $("#optFps").onclick = () => { SHOW_FPS = !SHOW_FPS; try { localStorage.setItem("mh.fps", SHOW_FPS ? "on" : "off"); } catch (er) { /* no storage */ } const el = $("#fps"); if (el) el.remove(); $("#optFps").textContent = "FPS counter: " + (SHOW_FPS ? "on" : "off"); };
   $("#optFx").onclick = () => { POST.on = !POST.on; try { localStorage.setItem("mh.fx", POST.on ? "on" : "off"); } catch (er) { /* no storage */ } $("#optFx").textContent = "Fancy effects: " + (POST.on ? "on" : "off"); };
@@ -177,7 +179,7 @@ function showOptions() {
   let armed = false;
   $("#optReset").onclick = () => {
     if (!armed) { armed = true; $("#optReset").textContent = "Really? Click again to erase stars, medals, stats and plans"; return; }
-    try { Object.keys(localStorage).filter(k => k.startsWith("mh.") && !["mh.vol", "mh.sound", "mh.fx", "mh.cb", "mh.gfx", "mh.fps", "mh.follow", "mh.diff"].includes(k)).forEach(k => localStorage.removeItem(k)); } catch (er) { /* no storage */ }
+    try { Object.keys(localStorage).filter(k => k.startsWith("mh.") && !["mh.vol", "mh.sound", "mh.fx", "mh.cb", "mh.gfx", "mh.fps", "mh.follow", "mh.diff", "mh.calm"].includes(k)).forEach(k => localStorage.removeItem(k)); } catch (er) { /* no storage */ }
     sandbox = false; chaosMode = false; loadScene("plaza"); startDemo(); chooser();
   };
 }

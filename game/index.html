@@ -362,6 +362,7 @@ body.photo .photohint.fade { animation: photofade 3.2s forwards; } @keyframes ph
 @media (max-width: 1250px) { .ftypes.compact button:not(.on):not([data-pw="mega"]) .pn { display: none; } }
 #statusTxt.final { color: #ff5a4a; animation: finalpulse .6s ease-in-out infinite alternate; }
 @keyframes finalpulse { from { opacity: 1; } to { opacity: .55; } }
+body.calm #statusTxt.final { animation: none; } @media (prefers-reduced-motion: reduce) { #statusTxt.final { animation: none; } }
 </style>
 </head>
 <body>

@@ -1967,7 +1967,7 @@ function drawOverlay() {
     }
   }
   if (finalT && phase === "show" && !demo) {   // final stretch: a red pulse creeps in from the screen edges
-    const W = ov.width, H = ov.height, pu = .5 + .5 * Math.sin(performance.now() / 180), gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.hypot(W, H) * .5);
+    const W = ov.width, H = ov.height, pu = CALM ? .5 : .5 + .5 * Math.sin(performance.now() / 180), gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.hypot(W, H) * .5);
     gr.addColorStop(0, "rgba(255,40,30,0)"); gr.addColorStop(1, `rgba(255,40,30,${(.32 + .2 * pu).toFixed(3)})`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   }
   const ppm = ov.height / ((LAND ? WW : WH) / cam.z);
@@ -2261,7 +2261,7 @@ function render3D(now, dtR) {
     const a = ag[(Math.random() * ag.length) | 0]; if (!a || a.vx * a.vx + a.vy * a.vy < .4) continue;
     for (const p of G3.puds) if ((a.x - p[0]) ** 2 + (a.y - p[1]) ** 2 < p[2] * p[2] * .5) { puff(a.x, a.y, .08, "#d6e8ff", .1 + Math.random() * .08, .35, 2.2); break; }
   }
-  if (live && scene.night && ag.length && black < .3 && sparks.length < 1400 && fxOK()) for (let k = 0; k < 3; k++) {   // phone camera flashes popping all over the crowd
+  if (live && scene.night && ag.length && black < .3 && sparks.length < 1400 && fxOK() && !CALM) for (let k = 0; k < 3; k++) {   // phone camera flashes popping all over the crowd
     if (Math.random() > (surgeT > 0 ? .9 : .35)) continue; const a = ag[(Math.random() * ag.length) | 0]; if (!a || a.air > 0) continue;
     sparks.push({ x: a.x + Math.cos(a.h) * .2, y: a.y + Math.sin(a.h) * .2, h: 2.1 * (a.sc || 1), vx: 0, vy: 0, vh: 0, col: "#ffffff", life: .07 });
   }
