@@ -55,6 +55,7 @@ function chooser() {
       <div class="title"><h1 class="logo">${["HUMAN", "TSUNAMI"].map((w, j) => [...w].map((ch, i) => `<span class="lt" style="animation-delay:${((i + j * 5) * .09).toFixed(2)}s">${ch}</span>`).join("")).join("<br>")}</h1></div>
       <div class="menuintro">
         <p class="tag">A safety simulator for events that go horribly wrong</p>
+        <div class="row chaosrow"><button id="diffbtn" class="${DIFF === "classic" ? "" : "go"}">${DIFF === "nightmare" ? "☠ " : DIFF === "hard" ? "🔥 " : ""}Difficulty: ${DIFF_LEVELS[DIFF].name}</button><small>${DIFF_LEVELS[DIFF].desc}</small></div>
         <div class="row chaosrow"><button id="chaos" class="${chaosMode ? "go" : ""}">Total Chaos: ${chaosMode ? "ON" : "off"}</button><small>Events from every venue anywhere, plus two of today's twists at once.</small></div>
         <div class="row chaosrow"><button id="sandbox" class="${sandbox ? "go" : ""}">Sandbox: ${sandbox ? "ON" : "off"}</button><small>Every venue open, no budget, bigger crowds, and a button for every disaster. Nothing counts.</small></div>
         <p class="starline"><span class="starbig">★ ${total}</span> / ${max} stars · <span class="starbig medalcount">◆ ${nMedals}</span> / ${maxMedals} medals · stars unlock new venues</p>
@@ -65,7 +66,7 @@ function chooser() {
       const b = best[key], open = isUnlocked(key);
       return `<button class="scene ${open ? "" : "locked"}" data-scene="${key}" ${open ? "" : "disabled"} title="${open ? sc.intro.replace(/"/g, "&quot;") : ""}">
         <span class="thumb"><img src="${sceneThumb(key)}" alt="">${open ? (b !== undefined ? `<em class="best">${"★".repeat(b)}${"☆".repeat(3 - b)}</em>` : `<em class="best new">NEW</em>`) : `<em class="lockbadge">LOCKED · ${sc.unlock} ★</em>`}</span>
-        <span class="txt"><b>${sc.name}</b><span>${sc.tag}</span><small>${Math.min(5800, Math.round(sc.crowd * (BIG_VENUES[key] ? BIG_CROWD : 1))).toLocaleString("en")} people${BIG_VENUES[key] ? " · <b class=\"bigtag\">BIG VENUE</b>" : ""}</small>
+        <span class="txt"><b>${sc.name}</b><span>${sc.tag}</span><small>${Math.min(5800, Math.round(sc.crowd * diff().crowd * (BIG_VENUES[key] ? BIG_CROWD : 1))).toLocaleString("en")} people${BIG_VENUES[key] ? " · <b class=\"bigtag\">BIG VENUE</b>" : ""}</small>
         ${open ? `<span class="medals">${Object.entries(MEDALS).map(([m, d]) => `<i class="${(medals[key] || []).includes(m) ? "got" : ""}" title="${d.name}: ${d.desc}">${d.icon}</i>`).join("")}</span>` : ""}</span></button>`; }).join("")}</div>
     <div class="row"><button id="title">◀ Title</button><button id="secrets">🏆 Secrets ${loadSecrets().length}/10</button><button id="shop" class="go">Shop <span class="tix">${TIX.toLocaleString("en")}</span></button><button id="options">Options</button>${window.steam ? '<button id="fs">Full screen (F11)</button><button id="quit">Quit game</button>' : ""}</div>`, "menu");
   const b = $("#card .scene:not(:disabled)"); if (b) b.focus();

@@ -227,6 +227,7 @@ $("#bScene").addEventListener("click", chooser);
 $("#card").addEventListener("click", e => {
   if (e.target.id === "resume") togglePause();
   if (e.target.id === "sandbox") { sandbox = !sandbox; try { localStorage.setItem("mh.sandbox", sandbox ? "1" : "0"); } catch (er) { /* no storage */ } MAX_GATES = sandbox ? SLOTS : scene.maxGates; chooser(); }
+  if (e.target.id === "diffbtn") { const ks = Object.keys(DIFF_LEVELS); DIFF = ks[(ks.indexOf(DIFF) + 1) % ks.length]; try { localStorage.setItem("mh.diff", DIFF); } catch (er) { /* no storage */ } chooser(); }
   if (e.target.id === "chaos") { chaosMode = !chaosMode; try { localStorage.setItem("mh.chaos", chaosMode ? "1" : "0"); } catch (er) { /* no storage */ } chooser(); }
 });
 $("#bSound").textContent = "Sound: " + (AU.on ? "on" : "off");
