@@ -1778,6 +1778,7 @@ function updateFxLayer(live) {
   g.scale(k, k);
   drawWear(g, live); drawSnow(g, live);
   drawPuddles(g);
+  if (G3.cracks && G3.cracks.length) { if (phase === "plan") G3.cracks = []; else { g.save(); g.strokeStyle = "rgba(30,22,18,.75)"; g.lineWidth = .14; g.lineJoin = "round"; for (const c of G3.cracks) { g.beginPath(); c.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); } g.restore(); } }   // earthquake cracks
   if (typeof JAM !== "undefined" && JAM.i >= 0 && phase === "evac") {   // Nightmare: the jammed exit gets a big flashing red X
     const x = slotX(JAM.i), y = FENCE_Y - 1.2, on = CALM || Math.sin(performance.now() / 120) > -.3;
     if (on) { g.save(); g.strokeStyle = "rgba(255,50,40,.9)"; g.lineWidth = .45; g.lineCap = "round"; g.beginPath(); g.moveTo(x - 1.2, y - 1.2); g.lineTo(x + 1.2, y + 1.2); g.moveTo(x + 1.2, y - 1.2); g.lineTo(x - 1.2, y + 1.2); g.stroke(); g.restore(); }

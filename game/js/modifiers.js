@@ -79,7 +79,8 @@ MODS.push(
   { id: "heat", icon: "🥵", name: "Heatwave", desc: "41 °C in the shade. Everyone is slow, sweaty and fainting at the slightest squeeze.", w: 1, speed: .85, pcritMul: .85 },
   { id: "snow", icon: "❄️", name: "Freak snowstorm", desc: "It's snowing. Here. Today. The floor turns white, the crowd carves paths through it and everybody walks like a penguin.", w: 1, speed: .88, pcritMul: .95, snow: true },
   { id: "quake", icon: "🌋", name: "Earthquake", desc: "The ground shakes every few seconds. Everyone stumbles, everything wobbles, nobody can stand still.", w: 1, events: ["temblor", "temblor", "temblor"],
-    ev: { temblor() { shake = Math.min(2, shake + 1.6); slipT = Math.max(slipT, 2.2); hitStop(.1); sfx("boom"); caption("EARTHQUAKE!", true, 1500);
+    ev: { temblor() { if (typeof G3 !== "undefined") { G3.cracks = G3.cracks || []; for (let c = 0; c < 3; c++) { let x = rnd(3, WW - 3), y = rnd(12, FENCE_Y - 4), a = Math.random() * 6.283; const pts = [[x, y]]; for (let k = 0; k < 7; k++) { a += (Math.random() - .5) * 1.2; x += Math.cos(a) * 1.2; y += Math.sin(a) * 1.2; pts.push([x, y]); } G3.cracks.push(pts); } }   // the floor cracks
+      shake = Math.min(2, shake + 1.6); slipT = Math.max(slipT, 2.2); hitStop(.1); sfx("boom"); caption("EARTHQUAKE!", true, 1500);
       for (const a of ag) { if (Math.random() < .035 && !(a.air > 0)) toss(a, .8 + Math.random() * .8, .6); a.vx += (Math.random() - .5) * 2.4; a.vy += (Math.random() - .5) * 2.4; } } } },
   { id: "bees", icon: "🐝", name: "Killer bees", desc: "Someone knocked over a beehive. A buzzing cloud chases the crowd around the venue.", w: 1, events: ["abejas", "abejas"],
     ev: { abejas() { const side = Math.random() < .5, y = rnd(24, 54);
