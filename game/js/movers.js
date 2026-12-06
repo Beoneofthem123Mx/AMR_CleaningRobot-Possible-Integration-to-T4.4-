@@ -239,6 +239,9 @@ function stepMovers() {
     if (open.length >= 2) { const i = open[(Math.random() * open.length) | 0]; JAM.i = i; JAM.k = gates[i]; gates[i] = 0; buildWorld(); pop(slotX(i), FENCE_Y - 2, "GATE JAMMED!"); sfx("crash"); caption("An exit gate jammed! Everyone has to find another way out", true, 2000);
       later(7, () => { if (JAM.i >= 0 && phase === "evac") { gates[JAM.i] = JAM.k; buildWorld(); pop(slotX(JAM.i), FENCE_Y - 2, "FIXED IT!"); } JAM.i = -1; }); }
   }
+  if (phase === "show" && finalT && ag.length && Math.random() < DT / 2.6) {   // the final stretch has its own chants
+    const a = ag[(Math.random() * ag.length) | 0]; if (a) pop(a.x, a.y - 1.1, ["LAST SONG!", "ENCORE!", "I CAN'T FEEL MY TOES", "ONE MORE!", "THIS IS THE BEST WORST DAY", "WHERE'S THE EXIT?!", "WE'RE ALL GONNA DIE (OF FUN)"][(Math.random() * 7) | 0]);
+  }
   if (phase === "show" || phase === "evac") {
     eventT -= DT;
     if (eventT <= 0 && movers.filter(m => !m.fixture).length < 16) {
