@@ -1778,6 +1778,10 @@ function updateFxLayer(live) {
   g.scale(k, k);
   drawWear(g, live); drawSnow(g, live);
   drawPuddles(g);
+  if (typeof JAM !== "undefined" && JAM.i >= 0 && phase === "evac") {   // Nightmare: the jammed exit gets a big flashing red X
+    const x = slotX(JAM.i), y = FENCE_Y - 1.2, on = CALM || Math.sin(performance.now() / 120) > -.3;
+    if (on) { g.save(); g.strokeStyle = "rgba(255,50,40,.9)"; g.lineWidth = .45; g.lineCap = "round"; g.beginPath(); g.moveTo(x - 1.2, y - 1.2); g.lineTo(x + 1.2, y + 1.2); g.moveTo(x + 1.2, y - 1.2); g.lineTo(x - 1.2, y + 1.2); g.stroke(); g.restore(); }
+  }
   if (phase === "show" || phase === "evac") for (const m of movers) {   // heavy things on the move paint red chevrons ahead of them: where they are going next
     if (m.air || !(m.push >= 35) || m.beh === "static" || m.ang === undefined) continue;
     const pu = .45 + .35 * Math.sin(performance.now() / 120), ca = Math.cos(m.ang), sa = Math.sin(m.ang), w = Math.max(.6, m.r * .8);
