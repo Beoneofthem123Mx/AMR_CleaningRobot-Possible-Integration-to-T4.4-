@@ -866,6 +866,7 @@ function renderPeople(tt, dtR, vb) {
     if (!down && a.dmg > .45) { r = red[0]; g = red[1]; b = red[2]; }
     else { r = sh[0] + (hq[0] - sh[0]) * hm; g = sh[1] + (hq[1] - sh[1]) * hm; b = sh[2] + (hq[2] - sh[2]) * hm; }
     if (a.rad && a.rad > t) { r = .3; g = 1.7; b = .35; }   // radioactive glow after a meltdown
+    else if (a.stung && a.stung > t) { r = 1.5; g = .45; b = .4; }   // bee stings
     r *= k; g *= k; b *= k;
     const bw = a.bw || 1;   // build: slim to chunky
     LT.set(LOCAL.torso); LT[0] *= bw; LT[8] *= bw;
