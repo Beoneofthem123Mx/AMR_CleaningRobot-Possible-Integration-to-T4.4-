@@ -172,7 +172,7 @@ the crowd-control meter while planning and on the results card. Sandbox always p
 
 Every show now **escalates**: in its last third a FINAL STRETCH starts (a surge, a red pulse at the
 screen edges, faster events, and on Hard/Nightmare sometimes two events at once), and harder shows
-borrow one or two surprise visitors from other venues. The venues that had the fewest events of
+borrow one or two surprise visitors from other venues. Heavy movers paint red chevrons on the floor where they are heading, and a red arrow on the screen edge points at any dangerous one you can't see. In the final stretch the crowd starts its own chants. The venues that had the fewest events of
 their own got new ones: a stadium streaker chased by stewards and a giant tifo, a runaway parade
 balloon and a skater crew in the city, a street magician in the plaza, a conga line on the cruise,
 a betting-slip storm at the racetrack, an alien probe drone, a tortilla avalanche, a sock cannon,
